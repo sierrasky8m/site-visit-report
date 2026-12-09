@@ -45,7 +45,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <header class="top">
   <div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="ms" aria-pressed="true">BM</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
   <h1 data-i="appTitle">Laporan Site Visit</h1>
-  <p><span data-i="appSub">Isi selepas lawatan tapak, lampirkan link Google Drive dan hantar terus kepada klien.</span> <span style="opacity:.6;font-size:13px">· <span data-i="ver">Versi</span> 15</span></p>
+  <p><span data-i="appSub">Isi selepas lawatan tapak, lampirkan link Google Drive dan hantar terus kepada klien.</span> <span style="opacity:.6;font-size:13px">· <span data-i="ver">Versi</span> 16</span></p>
   <div class="tabs" role="tablist">
     <button id="tNew" aria-pressed="true" data-i="tNew">Laporan baru</button>
     <button id="tHist" aria-pressed="false"><span data-i="tHist">Rekod</span> (<span id="hc">0</span>)</button>
@@ -172,8 +172,7 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
     <div class="acts">
       <button type="button" class="pdf" id="pdf" data-i="pdf">Hantar laporan PDF bergambar</button>
       <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Hantar ke WhatsApp</a>
-      <button type="button" id="copy" data-i="copy">Salin teks</button>
-      <button type="button" class="pr" id="save" data-i="save">Simpan rekod</button>
+      <button type="button" class="pr" id="save" data-i="save" style="grid-column:1/-1">Simpan rekod</button>
       <button type="button" id="reset" style="grid-column:1/-1">Kosongkan borang</button>
     </div>
   </div>
@@ -423,7 +422,6 @@ function blank(){load({tarikh:today(),masa:now(),tujuan:'Pemeriksaan tapak',stat
 
 $('f').addEventListener('input',update);$('f').addEventListener('change',update);
 $('f').addEventListener('submit',e=>e.preventDefault());
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').textContent);if($('klien').value.trim())done(t('copied'));else toast(t('copied'))}catch(e){const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast(t('selected'))}};
 /* simpan rekod: kemas kini rekod sama jika dah wujud */
 function saveRec(){const d=JSON.parse(JSON.stringify(getData()));if(!d.klien.trim())return false;
   if(!curId)curId=Date.now();d.id=curId;d.saved=new Date().toLocaleString(t('locale'));
