@@ -41,6 +41,7 @@ Telefon: buka URL di Chrome → menu ⋮ → Install app / Add to Home screen. i
 
 ## Rekod tugasan
 - 2026-12-09: Versi pertama. Fail: index.html, manifest.webmanifest, sw.js, icons/*, CLAUDE.md. Belum: susun borang ikut format sebenar Faizal.
+- 2026-12-09: Butang Cakap (suara ke teks, Web Speech API ms-MY) untuk penerangan gambar; fallback mic keyboard (sw sv-v7).
 - 2026-12-09: Lepas PDF/WhatsApp/Salin/Simpan: rekod disimpan dan borang dikosongkan (`done()`); edit semula melalui tab Rekod (sw sv-v6).
 - 2026-12-09: Label & contoh ruangan Dapatan ikut mod (MODES: awal/biasa, ikut Status); SW fetch no-cache supaya update terus sampai (sw sv-v5).
 - 2026-12-09: Pilihan Status ikut peringkat (sebelum/semasa/selepas kerja), boleh kosong; betulkan lebar input tarikh/masa di iPhone (sw sv-v4).
