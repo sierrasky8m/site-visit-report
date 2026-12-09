@@ -33,7 +33,7 @@ CLAUDE.md
 - Ubah `index.html` sahaja untuk perubahan borang/mesej. Ruangan borang: array `F` + HTML dalam `<form id="f">` + fungsi `build()` (teks WhatsApp) + `makePdf()` (PDF).
 - Ruang & gambar: `renderAreas()`, `toImg()` (mampat gambar), state `areas`.
 - Jangan tukar nama key localStorage/IndexedDB (rekod lama akan hilang). Kalau perlu, buat migrasi.
-- Setiap kali update fail, naikkan `VERSION` dalam `sw.js`.
+- Setiap kali update fail, naikkan `VERSION` dalam `sw.js` DAN label 'Versi N' dalam header index.html.
 
 ## Sambungan Google Drive
 - App panggil Web app Apps Script (`drive-script.gs`) dengan `GET ?name=<nama folder>`; skrip buat/guna semula folder di bawah "Laporan Site Visit", set Anyone with link (view), pulang `{ok,url,id,name}`. `?name=` kosong = ping.
@@ -48,6 +48,7 @@ Telefon: buka URL di Chrome → menu ⋮ → Install app / Add to Home screen. i
 
 ## Rekod tugasan
 - 2026-12-09: Versi pertama. Fail: index.html, manifest.webmanifest, sw.js, icons/*, CLAUDE.md. Belum: susun borang ikut format sebenar Faizal.
+- 2026-12-09: Label 'Versi N' di header (selaraskan dengan VERSION sw.js setiap update) (sw sv-v11).
 - 2026-12-09: Toast jadi notis terapung (nampak di semua tab); butang uji tunjuk 'Sedang uji…' (sw sv-v10).
 - 2026-12-09: Butang buat folder Google Drive per klien (Apps Script, link auto masuk) + Tetapan sDrive + Uji sambungan (sw sv-v9). Skrip dah dipasang & deploy oleh Faizal (2026-12-09).
 - 2026-12-09: PDF: gambar mengecil untuk muat baki ruang muka (elak gambar terlompat ke muka seterusnya) (sw sv-v8).
