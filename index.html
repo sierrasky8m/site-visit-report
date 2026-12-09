@@ -157,7 +157,8 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 .acts .wa{grid-column:1/-1;background:var(--wa);border-color:var(--wa);color:#fff;font-size:17px}
 .acts .pdf{grid-column:1/-1;background:var(--acc);border-color:var(--acc);color:var(--accInk);font-size:17px}
 .acts .pr{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
-.toast{margin-top:10px;font-size:14px;min-height:1.4em;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;width:min(92vw,460px);background:#1d1f22;color:#fff;border-left:5px solid var(--acc);border-radius:10px;padding:12px 14px;font-size:15px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.toast:empty{display:none}
 </style>
 <aside class="side">
   <div class="slip">
@@ -170,7 +171,6 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
       <button type="button" class="pr" id="save">Simpan rekod</button>
       <button type="button" id="reset" style="grid-column:1/-1">Kosongkan borang</button>
     </div>
-    <div class="toast" id="toast" role="status"></div>
   </div>
 </aside>
 </main>
@@ -205,6 +205,7 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
   </div>
 </section>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <script>
 {
@@ -226,7 +227,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+
 const now=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtD=s=>{if(!s)return'';const[y,m,d]=s.split('-');const b=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogos','Sep','Okt','Nov','Dis'];return +d+' '+b[+m-1]+' '+y};
-const toast=t=>{$('toast').textContent=t;clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').textContent='',3000)};
+const toast=t=>{$('toast').textContent=t;clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').textContent='',4000)};
 
 /* custom fields */
 function renderCf(vals){
@@ -255,7 +256,7 @@ $('drv').onclick=async()=>{const k=$('klien').value.trim();if(!k){toast('Isi nam
     row.querySelector('.ll').value='Folder gambar & video';row.querySelector('.lu').value=j.url;update();toast('Folder "'+j.name+'" siap & link dah masuk.')}
   catch(e){toast(e.message==='setup'?'Link sambungan Drive dalam Tetapan tak betul.':'Gagal buat folder. Semak internet / sambungan Drive.')}
   finally{b.disabled=false;b.textContent='Buat folder Google Drive untuk klien ni'}};
-$('drvTest').onclick=async()=>{try{await drvCall('');toast('Sambungan Drive OK ✔')}catch(e){toast(e.message==='setup'?'Link mesti bermula https://script.google.com/… dan berakhir /exec':'Tak dapat sambung. Pastikan Deploy: Anyone.')}};
+$('drvTest').onclick=async()=>{const b=$('drvTest');b.disabled=true;b.textContent='Sedang uji…';try{await drvCall('');toast('Sambungan Drive OK ✔')}catch(e){toast(e.message==='setup'?'Link mesti bermula https://script.google.com/… dan berakhir /exec':'Tak dapat sambung. Pastikan Deploy: Who has access = Anyone.')}finally{b.disabled=false;b.textContent='Uji sambungan Drive'}};
 const getLinks=()=>[...$('links').children].map(r=>({l:r.querySelector('.ll').value.trim(),u:r.querySelector('.lu').value.trim()}));
 
 /* ruang & gambar */
