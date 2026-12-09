@@ -5,15 +5,19 @@ Borang laporan lawatan tapak untuk Faizal. Isi selepas balik site, tampal link G
 
 ## Struktur sistem
 - Satu halaman statik, tiada backend, tiada database server.
-- Data disimpan dalam `localStorage` browser telefon:
+- `localStorage`:
   - `sv_set` – tetapan pengirim (nama, syarikat, telefon, ucapan pembuka/penutup)
   - `sv_cf` – senarai label ruangan tambahan (format sendiri)
-  - `sv_hist` – rekod laporan (array, terbaru di depan)
-  - `sv_draft` – draf borang semasa
+  - `sv_hist`, `sv_draft` – LAMA (v1), hanya dibaca sekali untuk migrasi
+- IndexedDB `sv`, store `kv` (gambar terlalu besar untuk localStorage):
+  - `hist` – rekod laporan (array, terbaru di depan, setiap rekod ada `id`)
+  - `draft` – draf borang semasa
+- Struktur laporan: medan `F` + `cf` + `links[{l,u}]` + `areas[{name, photos[{img(dataURL JPEG ≤1600px), w, h, desc}]}]`
+- PDF bergambar dijana dalam browser (jsPDF 2.5.1 dari cdnjs) → Web Share (WhatsApp) atau muat turun.
 - Service worker (`sw.js`): network-first, cache untuk offline.
 
 ## Tech stack
-HTML + CSS + vanilla JS. Google Fonts (Barlow Condensed, Inter). Hosting: GitHub Pages.
+HTML + CSS + vanilla JS, jsPDF 2.5.1 (cdnjs). Google Fonts (Barlow Condensed, Inter). Hosting: GitHub Pages.
 
 ## Folder
 ```
@@ -25,8 +29,9 @@ CLAUDE.md
 ```
 
 ## Peraturan dev
-- Ubah `index.html` sahaja untuk perubahan borang/mesej. Ruangan borang: array `F` + HTML dalam `<form id="f">` + fungsi `build()`.
-- Jangan tukar nama key localStorage (rekod lama akan hilang). Kalau perlu, buat migrasi.
+- Ubah `index.html` sahaja untuk perubahan borang/mesej. Ruangan borang: array `F` + HTML dalam `<form id="f">` + fungsi `build()` (teks WhatsApp) + `makePdf()` (PDF).
+- Ruang & gambar: `renderAreas()`, `toImg()` (mampat gambar), state `areas`.
+- Jangan tukar nama key localStorage/IndexedDB (rekod lama akan hilang). Kalau perlu, buat migrasi.
 - Setiap kali update fail, naikkan `VERSION` dalam `sw.js`.
 
 ## Deployment
@@ -36,3 +41,4 @@ Telefon: buka URL di Chrome → menu ⋮ → Install app / Add to Home screen. i
 
 ## Rekod tugasan
 - 2026-12-09: Versi pertama. Fail: index.html, manifest.webmanifest, sw.js, icons/*, CLAUDE.md. Belum: susun borang ikut format sebenar Faizal.
+- 2026-12-09: Tambah Ruang & gambar (banyak gambar setiap ruang, penerangan setiap gambar) + PDF bergambar (Web Share). Rekod/draf pindah ke IndexedDB (migrasi dari localStorage). Simpan rekod kini kemas kini rekod sama (`saveRec`, `curId`). Fail: index.html, sw.js (sv-v2), CLAUDE.md. Belum: susun borang ikut format sebenar Faizal.
