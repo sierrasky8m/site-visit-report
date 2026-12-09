@@ -51,6 +51,7 @@ Telefon: buka URL di Chrome → menu ⋮ → Install app / Add to Home screen. i
 
 ## Rekod tugasan
 - 2026-12-09: Versi pertama. Fail: index.html, manifest.webmanifest, sw.js, icons/*, CLAUDE.md. Belum: susun borang ikut format sebenar Faizal.
+- 2026-12-09: Mesej WhatsApp: senarai nama ruang sahaja (Ruang terlibat), butiran kekal dalam PDF (Versi 15, sw sv-v15).
 - 2026-12-09: Dwibahasa BM/EN (suis kanan atas), laporan/PDF/mic ikut bahasa; ayat BM guna 'anda' (Versi 14, sw sv-v14).
 - 2026-12-09: Batal aliran PDF-terus-ke-nombor (revert 8501d10) atas permintaan Faizal; PDF kembali guna Web Share (pilih kontak). Skrip Drive kekal v1 (Versi 13, sw sv-v13).
 - 2026-12-09: Label 'Versi N' di header (selaraskan dengan VERSION sw.js setiap update) (sw sv-v11).

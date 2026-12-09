@@ -45,7 +45,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <header class="top">
   <div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="ms" aria-pressed="true">BM</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
   <h1 data-i="appTitle">Laporan Site Visit</h1>
-  <p><span data-i="appSub">Isi selepas lawatan tapak, lampirkan link Google Drive dan hantar terus kepada klien.</span> <span style="opacity:.6;font-size:13px">· <span data-i="ver">Versi</span> 14</span></p>
+  <p><span data-i="appSub">Isi selepas lawatan tapak, lampirkan link Google Drive dan hantar terus kepada klien.</span> <span style="opacity:.6;font-size:13px">· <span data-i="ver">Versi</span> 15</span></p>
   <div class="tabs" role="tablist">
     <button id="tNew" aria-pressed="true" data-i="tNew">Laporan baru</button>
     <button id="tHist" aria-pressed="false"><span data-i="tHist">Rekod</span> (<span id="hc">0</span>)</button>
@@ -258,7 +258,7 @@ testing:'Sedang menguji…',drvTestOk:'Sambungan Drive OK ✔',drvTestSetup:'Lin
 mic:'Cakap',micStop:'Berhenti',micNo:'Mic tidak disokong di sini. Tekan kotak dan guna butang mic pada papan kekunci iPhone.',micDeny:'Mic tidak dibenarkan. Guna butang mic pada papan kekunci iPhone.',micNoSpeech:'Tiada suara dikesan. Cuba lagi.',micErr:'Mic gagal ({n}). Guna mic pada papan kekunci.',micListen:'Sedang mendengar… cakap sekarang, tekan Berhenti bila siap.',
 copied:'Teks disalin.',selected:'Teks telah dipilih — tekan Copy.',cleared:' Borang telah dikosongkan. Edit semula di tab Rekod.',savedRec:'Disimpan dalam Rekod.',newForm:'Borang baru.',
 pdfNoLib:'Modul PDF belum dimuat. Buka app sekali dengan internet.',pdfFail:'Gagal membuat PDF: ',pdfSent:'PDF dihantar dan disimpan.',pdfNotSent:'Tidak dihantar. Data masih dalam borang.',pdfDl:'PDF dimuat turun.',
-rTitle:'LAPORAN LAWATAN TAPAK',rClient:'Klien',rProj:'Projek',rLoc:'Lokasi',rDate:'Tarikh',rPurp:'Tujuan',rStatus:'Status',rDone:'% siap',byRoom:'Butiran ikut ruang',room:'Ruang',noDesc:'(tiada penerangan)',photosInPdf:'(Gambar ada dalam laporan PDF)',vid:'Video & gambar',vidPdf:'Video & gambar (Google Drive)',link:'Link',openLink:'Buka link',cont:'(sambungan)',page:'Muka',file:'Laporan',
+rTitle:'LAPORAN LAWATAN TAPAK',rClient:'Klien',rProj:'Projek',rLoc:'Lokasi',rDate:'Tarikh',rPurp:'Tujuan',rStatus:'Status',rDone:'% siap',byRoom:'Butiran ikut ruang',room:'Ruang',noDesc:'(tiada penerangan)',photosInPdf:'(Gambar ada dalam laporan PDF)',roomsList:'Ruang terlibat',detailsInPdf:'(Butiran dan gambar setiap ruang ada dalam laporan PDF)',vid:'Video & gambar',vidPdf:'Video & gambar (Google Drive)',link:'Link',openLink:'Buka link',cont:'(sambungan)',page:'Muka',file:'Laporan',
 months:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogos','Sep','Okt','Nov','Dis'],locale:'ms-MY',speech:'ms-MY',
 awal:{hint:'Mod lawatan pertama: tulis keadaan tapak dan kehendak klien. Satu perkara satu baris.',peme:['Keadaan semasa tapak','cth: Rumah teres 2 tingkat, keadaan umum baik\nSiling ruang tamu ada kesan bocor'],isu:['Kehendak klien','cth: Buat langsir masuk siling\nPindahkan aircon ruang tamu\nPecahkan dinding dapur'],cad:['Cadangan kerja','cth: Pasang siling plaster baru dengan lekuk langsir\nTukar pendawaian lama'],next:['Langkah seterusnya','cth: Hantar sebut harga dalam 3 hari bekerja']},
 biasa:{hint:'',peme:['Pemerhatian','cth: Kerja plaster siling 80% siap'],isu:['Isu ditemui','cth: Paip sinki dapur bocor'],cad:['Tindakan / cadangan','cth: Kontraktor baiki paip esok'],next:['Langkah seterusnya','cth: Lawatan seterusnya Isnin depan']},
@@ -286,7 +286,7 @@ testing:'Testing…',drvTestOk:'Drive connection OK ✔',drvTestSetup:'The link 
 mic:'Speak',micStop:'Stop',micNo:'Mic not supported here. Tap the box and use the mic on the iPhone keyboard.',micDeny:'Mic not allowed. Use the mic on the iPhone keyboard.',micNoSpeech:'No speech detected. Try again.',micErr:'Mic failed ({n}). Use the keyboard mic.',micListen:'Listening… speak now, tap Stop when done.',
 copied:'Text copied.',selected:'Text selected — tap Copy.',cleared:' Form cleared. Edit again in the Records tab.',savedRec:'Saved to Records.',newForm:'New form.',
 pdfNoLib:'PDF module not loaded yet. Open the app once with internet.',pdfFail:'Could not create PDF: ',pdfSent:'PDF sent and saved.',pdfNotSent:'Not sent. Data is still in the form.',pdfDl:'PDF downloaded.',
-rTitle:'SITE VISIT REPORT',rClient:'Client',rProj:'Project',rLoc:'Location',rDate:'Date',rPurp:'Purpose',rStatus:'Status',rDone:'% complete',byRoom:'Details by room',room:'Room',noDesc:'(no description)',photosInPdf:'(Photos are in the PDF report)',vid:'Videos & photos',vidPdf:'Videos & photos (Google Drive)',link:'Link',openLink:'Open link',cont:'(continued)',page:'Page',file:'Report',
+rTitle:'SITE VISIT REPORT',rClient:'Client',rProj:'Project',rLoc:'Location',rDate:'Date',rPurp:'Purpose',rStatus:'Status',rDone:'% complete',byRoom:'Details by room',room:'Room',noDesc:'(no description)',photosInPdf:'(Photos are in the PDF report)',roomsList:'Areas involved',detailsInPdf:'(Details and photos for each area are in the PDF report)',vid:'Videos & photos',vidPdf:'Videos & photos (Google Drive)',link:'Link',openLink:'Open link',cont:'(continued)',page:'Page',file:'Report',
 months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],locale:'en-MY',speech:'en-US',
 awal:{hint:'First-visit mode: describe the site condition and what the client wants. One item per line.',peme:['Current site condition','e.g. 2-storey terrace house, generally good condition\nLiving room ceiling has leak stains'],isu:['Client requirements','e.g. Recessed curtain track in ceiling\nRelocate living room aircon\nHack kitchen wall'],cad:['Proposed works','e.g. New plaster ceiling with curtain recess\nReplace old wiring'],next:['Next steps','e.g. Send quotation within 3 working days']},
 biasa:{hint:'',peme:['Observations','e.g. Ceiling plaster 80% complete'],isu:['Issues found','e.g. Kitchen sink pipe leaking'],cad:['Actions / recommendations','e.g. Contractor to fix the pipe tomorrow'],next:['Next steps','e.g. Next visit next Monday']},
@@ -398,8 +398,7 @@ function build(d){
   const M=mode(d);m+=block(M.peme[0],d.peme)+block(M.isu[0],d.isu)+block(M.cad[0],d.cad)+block(M.next[0],d.next);
   Object.entries(d.cf||{}).forEach(([k,v])=>m+=block(k,v));
   const A=(d.areas||[]).filter(a=>a.photos.some(p=>p.desc.trim())||a.name.trim());
-  if(A.length){m+=`\n*${t('byRoom')}*\n`;A.forEach(a=>{m+=`\n_${a.name.trim()||t('room')}_\n`+a.photos.map((p,j)=>`${j+1}. ${p.desc.trim()||t('noDesc')}`).join('\n')+'\n'});
-    if(A.some(a=>a.photos.length))m+='\n'+t('photosInPdf')+'\n'}
+  if(A.length){m+=`\n*${t('roomsList')} (${A.length})*\n`+A.map((a,i)=>`${i+1}. ${a.name.trim()||t('room')+' '+(i+1)}`).join('\n')+'\n'+t('detailsInPdf')+'\n'}
   const ls=(d.links||[]).filter(x=>x.u);
   if(ls.length){m+=`\n*${t('vid')}*\n`+ls.map(x=>`▶ ${x.l||t('link')}: ${x.u}`).join('\n')+'\n'}
   m+='\n'+closing()+'\n';
