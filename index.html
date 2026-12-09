@@ -313,13 +313,15 @@ function blank(){load({tarikh:today(),masa:now(),tujuan:'Pemeriksaan tapak',stat
 
 $('f').addEventListener('input',update);$('f').addEventListener('change',update);
 $('f').addEventListener('submit',e=>e.preventDefault());
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').textContent);toast('Teks disalin. Tampal dalam WhatsApp / email.')}catch(e){const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Teks dah dipilih — tekan Copy.')}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').textContent);if($('klien').value.trim())done('Teks disalin.');else toast('Teks disalin.')}catch(e){const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Teks dah dipilih — tekan Copy.')}};
 /* simpan rekod: kemas kini rekod sama jika dah wujud */
 function saveRec(){const d=JSON.parse(JSON.stringify(getData()));if(!d.klien.trim())return false;
   if(!curId)curId=Date.now();d.id=curId;d.saved=new Date().toLocaleString('ms-MY');
   const i=hist.findIndex(h=>h.id===curId);i>=0?hist[i]=d:hist.unshift(d);saveHist();renderHist();return true}
-$('save').onclick=()=>{if(!saveRec()){toast('Isi nama klien dulu.');$('klien').focus();return}toast('Laporan disimpan dalam Rekod.')};
-$('wa').addEventListener('click',()=>saveRec());
+/* lepas hantar/simpan: rekod disimpan, borang kosong untuk klien seterusnya */
+function done(msg){saveRec();setTimeout(()=>{blank();scrollTo(0,0);toast(msg+' Borang dah kosong. Edit semula di tab Rekod.')},700)}
+$('save').onclick=()=>{if(!$('klien').value.trim()){toast('Isi nama klien dulu.');$('klien').focus();return}done('Disimpan dalam Rekod.')};
+$('wa').addEventListener('click',e=>{if(!$('klien').value.trim()){e.preventDefault();toast('Isi nama klien dulu.');$('klien').focus();return}done('Disimpan dalam Rekod.')});
 
 /* PDF bergambar */
 function makePdf(d){
@@ -359,11 +361,10 @@ $('pdf').onclick=()=>{const d=getData();
   if(!d.klien.trim()){toast('Isi nama klien dulu.');$('klien').focus();return}
   if(!window.jspdf){toast('Modul PDF belum dimuat. Buka app sekali dengan internet.');return}
   let blob;try{blob=makePdf(d)}catch(e){toast('Gagal buat PDF: '+e.message);return}
-  saveRec();
   const name=('Laporan '+d.klien+' '+d.tarikh).replace(/[^\w\- ]+/g,'').replace(/\s+/g,' ').trim()+'.pdf';
   const file=new File([blob],name,{type:'application/pdf'});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:name}).catch(()=>{})}
-  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000);toast('PDF dimuat turun.')}
+  if(navigator.canShare&&navigator.canShare({files:[file]})){saveRec();navigator.share({files:[file],title:name}).then(()=>done('PDF dihantar & disimpan.')).catch(()=>toast('Tak dihantar. Data masih dalam borang.'))}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000);done('PDF dimuat turun.')}
 };
 $('reset').onclick=()=>{if($('reset').dataset.c){delete $('reset').dataset.c;$('reset').textContent='Kosongkan borang';blank();toast('Borang baru.')}else{$('reset').dataset.c=1;$('reset').textContent='Tekan sekali lagi untuk kosongkan';setTimeout(()=>{delete $('reset').dataset.c;$('reset').textContent='Kosongkan borang'},3000)}};
 
