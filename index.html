@@ -133,8 +133,15 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
   <div class="sec">
     <h2>Link video &amp; gambar</h2>
     <div id="links"></div>
+    <button type="button" class="drv" id="drv">Buat folder Google Drive untuk klien ni</button>
+    <a class="drvOpen" id="drvOpen" href="#" target="_blank" rel="noopener" hidden>Buka folder untuk upload video &amp; gambar</a>
     <button type="button" class="add" id="addL">+ Tambah link</button>
-    <p class="hint">Pastikan link Google Drive di-set <b>"Anyone with the link"</b> supaya klien boleh buka.</p>
+    <p class="hint">Folder dibuat dalam Drive kau (folder "Laporan Site Visit") dan link terus masuk ke laporan. Klien boleh buka tanpa minta akses.</p>
+    <style>
+    .drv{width:100%;margin-top:12px;min-height:48px;border-radius:8px;border:0;background:#1a73e8;color:#fff;font-weight:600;cursor:pointer;font-size:16px}
+    .drv:disabled{opacity:.6}
+    .drvOpen{display:flex;align-items:center;justify-content:center;margin-top:8px;min-height:44px;border:1px solid #1a73e8;border-radius:8px;color:#1a73e8;font-weight:600;text-decoration:none}
+    </style>
   </div>
 </form>
 
@@ -192,6 +199,8 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
     <label for="sTel">No. telefon</label><input id="sTel" inputmode="tel">
     <label for="sPem">Ucapan pembuka</label><input id="sPem">
     <label for="sPen">Ucapan penutup</label><input id="sPen">
+    <label for="sDrive">Link sambungan Google Drive <span class="o">(Web app URL dari Apps Script)</span></label><input id="sDrive" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/.../exec">
+    <button type="button" class="add" id="drvTest">Uji sambungan Drive</button>
     <p class="hint">Disimpan automatik dan masuk dalam setiap mesej.</p>
   </div>
 </section>
@@ -202,8 +211,8 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const F=['klien','tel','projek','lokasi','tarikh','masa','tujuan','status','maju','peme','isu','cad','next'];
-const S=['sNama','sSyk','sTel','sPem','sPen'];
-const defSet={sNama:'',sSyk:'',sTel:'',sPem:'Assalamualaikum / Salam sejahtera. Berikut laporan lawatan tapak untuk rujukan tuan/puan.',sPen:'Sebarang pertanyaan, boleh hubungi saya. Terima kasih.'};
+const S=['sNama','sSyk','sTel','sPem','sPen','sDrive'];
+const defSet={sDrive:'',sNama:'',sSyk:'',sTel:'',sPem:'Assalamualaikum / Salam sejahtera. Berikut laporan lawatan tapak untuk rujukan tuan/puan.',sPen:'Sebarang pertanyaan, boleh hubungi saya. Terima kasih.'};
 let set=Object.assign({},defSet,store.get('sv_set',{}));
 let cfLabels=store.get('sv_cf',[]);
 let hist=[];let areas=[];let curId=0;
@@ -233,6 +242,20 @@ const getCf=()=>{const o={};cfLabels.forEach((l,i)=>{const el=$('cf'+i);if(el)o[
 function addLink(lbl,url){$('links').insertAdjacentHTML('beforeend',`<div class="lnk"><input class="ll" placeholder="Label (cth: Video site)" value="${esc(lbl||'')}"><input class="lu" type="url" inputmode="url" placeholder="https://drive.google.com/..." value="${esc(url||'')}"><button type="button" class="x" aria-label="Buang link">×</button></div>`)}
 $('addL').onclick=()=>{addLink('','');update()};
 $('links').addEventListener('click',e=>{if(e.target.classList.contains('x')){e.target.parentElement.remove();if(!$('links').children.length)addLink('Video site','');update()}});
+/* Google Drive: buat folder klien melalui Apps Script milik pengguna */
+async function drvCall(name){const u=(set.sDrive||'').trim();if(!/^https:\/\/script\.google\.com\/.+\/exec/.test(u))throw new Error('setup');
+  const res=await fetch(u+'?name='+encodeURIComponent(name),{redirect:'follow'});const j=await res.json();if(!j.ok)throw new Error(j.error||'gagal');return j}
+function showDrvOpen(){const r=getLinks().find(x=>/drive\.google\.com\/drive\/folders\//.test(x.u));$('drvOpen').hidden=!r;if(r)$('drvOpen').href=r.u}
+$('drv').onclick=async()=>{const k=$('klien').value.trim();if(!k){toast('Isi nama klien dulu.');$('klien').focus();return}
+  if(!(set.sDrive||'').trim()){toast('Sambungan Drive belum disediakan. Isi dalam Tetapan.');show('Set');$('sDrive').focus();return}
+  const name=[k,$('projek').value.trim()||$('lokasi').value.trim()].filter(Boolean).join(' - ')+' ('+($('tarikh').value||today())+')';
+  const b=$('drv');b.disabled=true;b.textContent='Sedang buat folder…';
+  try{const j=await drvCall(name);const rows=[...$('links').children];let row=rows.find(r=>!r.querySelector('.lu').value.trim());
+    if(!row){addLink('','');row=$('links').lastElementChild}
+    row.querySelector('.ll').value='Folder gambar & video';row.querySelector('.lu').value=j.url;update();toast('Folder "'+j.name+'" siap & link dah masuk.')}
+  catch(e){toast(e.message==='setup'?'Link sambungan Drive dalam Tetapan tak betul.':'Gagal buat folder. Semak internet / sambungan Drive.')}
+  finally{b.disabled=false;b.textContent='Buat folder Google Drive untuk klien ni'}};
+$('drvTest').onclick=async()=>{try{await drvCall('');toast('Sambungan Drive OK ✔')}catch(e){toast(e.message==='setup'?'Link mesti bermula https://script.google.com/… dan berakhir /exec':'Tak dapat sambung. Pastikan Deploy: Anyone.')}};
 const getLinks=()=>[...$('links').children].map(r=>({l:r.querySelector('.ll').value.trim(),u:r.querySelector('.lu').value.trim()}));
 
 /* ruang & gambar */
@@ -321,7 +344,7 @@ function update(){
   $('out').textContent=msg;$('cc').textContent=msg.length+' aksara';
   $('wa').href='https://wa.me/'+(d.tel?waNum(d.tel):'')+'?text='+encodeURIComponent(msg);
   $('wa').textContent=d.tel?'Hantar ke WhatsApp klien':'Hantar ke WhatsApp (pilih kontak)';
-  [...$('links').children].forEach(r=>{const u=r.querySelector('.lu');const bad=u.value&&!/^https:\/\/(drive|docs)\.google\.com\//.test(u.value.trim());u.classList.toggle('bad',bad);u.title=bad?'Bukan link Google Drive':''});
+  showDrvOpen();[...$('links').children].forEach(r=>{const u=r.querySelector('.lu');const bad=u.value&&!/^https:\/\/(drive|docs)\.google\.com\//.test(u.value.trim());u.classList.toggle('bad',bad);u.title=bad?'Bukan link Google Drive':''});
   clearTimeout(update.t);update.t=setTimeout(()=>idb.set('draft',Object.assign(getData(),{id:curId})),600);
 }
 function load(d){F.forEach(k=>$(k).value=d[k]??'');renderCf(d.cf);curId=d.id||0;areas=JSON.parse(JSON.stringify(d.areas||[]));renderAreas();$('links').innerHTML='';(d.links&&d.links.length?d.links:[{l:'Video site',u:''}]).forEach(x=>addLink(x.l,x.u));update()}

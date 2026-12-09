@@ -24,6 +24,7 @@ HTML + CSS + vanilla JS, jsPDF 2.5.1 (cdnjs). Google Fonts (Barlow Condensed, In
 index.html              # UI + logik (semua dalam satu fail)
 manifest.webmanifest    # PWA manifest
 sw.js                   # service worker
+drive-script.gs         # Google Apps Script (dipasang di akaun Drive Faizal) untuk buat folder klien
 icons/                  # icon 192, 512, maskable, apple-touch
 CLAUDE.md
 ```
@@ -34,6 +35,12 @@ CLAUDE.md
 - Jangan tukar nama key localStorage/IndexedDB (rekod lama akan hilang). Kalau perlu, buat migrasi.
 - Setiap kali update fail, naikkan `VERSION` dalam `sw.js`.
 
+## Sambungan Google Drive
+- App panggil Web app Apps Script (`drive-script.gs`) dengan `GET ?name=<nama folder>`; skrip buat/guna semula folder di bawah "Laporan Site Visit", set Anyone with link (view), pulang `{ok,url,id,name}`. `?name=` kosong = ping.
+- URL Web app disimpan dalam Tetapan (`sv_set.sDrive`), BUKAN dalam repo (repo public; URL = rahsia).
+- Akaun Drive: faizalgv22. Deploy: Execute as Me, Who has access: Anyone. Kemas kini skrip → Deploy > Manage deployments > Edit > New version (URL kekal).
+- Nama folder: `Klien - Projek/Lokasi (YYYY-MM-DD)`.
+
 ## Deployment
 Push ke branch `main` → GitHub Pages (Settings → Pages → Deploy from branch `main` / root).
 URL: https://sierrasky8m.github.io/site-visit-report/
@@ -41,6 +48,7 @@ Telefon: buka URL di Chrome → menu ⋮ → Install app / Add to Home screen. i
 
 ## Rekod tugasan
 - 2026-12-09: Versi pertama. Fail: index.html, manifest.webmanifest, sw.js, icons/*, CLAUDE.md. Belum: susun borang ikut format sebenar Faizal.
+- 2026-12-09: Butang buat folder Google Drive per klien (Apps Script, link auto masuk) + Tetapan sDrive + Uji sambungan (sw sv-v9). Belum: Faizal pasang skrip di akaun faizalgv22.
 - 2026-12-09: PDF: gambar mengecil untuk muat baki ruang muka (elak gambar terlompat ke muka seterusnya) (sw sv-v8).
 - 2026-12-09: Butang Cakap (suara ke teks, Web Speech API ms-MY) untuk penerangan gambar; fallback mic keyboard (sw sv-v7).
 - 2026-12-09: Lepas PDF/WhatsApp/Salin/Simpan: rekod disimpan dan borang dikosongkan (`done()`); edit semula melalui tab Rekod (sw sv-v6).
