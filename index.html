@@ -94,6 +94,7 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
         <select id="status"><option value="">— Tak perlu —</option><optgroup label="Sebelum kerja"><option>Lawatan pertama / survey</option><option>Menunggu sebut harga</option><option>Sebut harga dihantar</option><option>Menunggu kelulusan klien</option></optgroup><optgroup label="Semasa kerja"><option>Kerja sedang berjalan</option><option>Baik / ikut jadual</option><option>Perlu perhatian</option><option>Lewat dari jadual</option></optgroup><optgroup label="Selepas kerja"><option>Selesai</option><option>Serahan / handover</option></optgroup></select></div>
       <div><label for="maju">Kemajuan kerja <span class="o">(%, kosongkan jika belum mula)</span></label><input id="maju" type="number" min="0" max="100" inputmode="numeric"></div>
     </div>
+    <p class="hint" id="modeHint" style="margin:10px 0 0"></p>
     <label for="peme">Pemerhatian</label><textarea id="peme" placeholder="Satu perkara satu baris"></textarea>
     <label for="isu">Isu ditemui</label><textarea id="isu" placeholder="Satu isu satu baris"></textarea>
     <label for="cad">Tindakan / cadangan</label><textarea id="cad"></textarea>
@@ -272,7 +273,7 @@ function build(d){
   m+=`Tarikh: ${fmtD(d.tarikh)||'-'}${d.masa?', '+d.masa:''}\n`;
   m+=`Tujuan: ${d.tujuan}\n`;
   if(d.status||d.maju!=='')m+=`Status: ${d.status||'-'}${d.maju!==''?` (${d.maju}% siap)`:''}\n`;
-  m+=block('Pemerhatian',d.peme)+block('Isu ditemui',d.isu)+block('Tindakan / cadangan',d.cad)+block('Langkah seterusnya',d.next);
+  const M=mode(d);m+=block(M.peme[0],d.peme)+block(M.isu[0],d.isu)+block(M.cad[0],d.cad)+block(M.next[0],d.next);
   Object.entries(d.cf||{}).forEach(([k,v])=>m+=block(k,v));
   const A=(d.areas||[]).filter(a=>a.photos.some(p=>p.desc.trim())||a.name.trim());
   if(A.length){m+='\n*Butiran ikut ruang*\n';A.forEach(a=>{m+=`\n_${a.name.trim()||'Ruang'}_\n`+a.photos.map((p,j)=>`${j+1}. ${p.desc.trim()||'(tiada penerangan)'}`).join('\n')+'\n'});
@@ -284,9 +285,23 @@ function build(d){
   if(sig.length)m+='\n'+sig.join('\n');
   return m.replace(/\n{3,}/g,'\n\n').trim();
 }
+const MODES={
+  awal:{hint:'Mod lawatan pertama: tulis keadaan tapak dan apa klien nak buat. Satu perkara satu baris.',
+    peme:['Keadaan semasa tapak','cth: Rumah teres 2 tingkat, keadaan umum baik\nSiling ruang tamu ada kesan bocor'],
+    isu:['Kehendak klien','cth: Nak buat langsir masuk siling\nNak relocate aircon ruang tamu\nNak pecah dinding dapur'],
+    cad:['Cadangan kerja','cth: Pasang siling plaster baru dengan lekuk langsir\nTukar wiring lama'],
+    next:['Langkah seterusnya','cth: Hantar sebut harga dalam 3 hari bekerja']},
+  biasa:{hint:'',
+    peme:['Pemerhatian','cth: Kerja plaster siling 80% siap'],
+    isu:['Isu ditemui','cth: Paip sinki dapur bocor'],
+    cad:['Tindakan / cadangan','cth: Kontraktor baiki paip esok'],
+    next:['Langkah seterusnya','cth: Lawatan seterusnya Isnin depan']}};
+const AWAL=['','Lawatan pertama / survey','Menunggu sebut harga','Sebut harga dihantar','Menunggu kelulusan klien'];
+const mode=d=>MODES[AWAL.includes(d.status)?'awal':'biasa'];
+function applyMode(){const M=mode({status:$('status').value});['peme','isu','cad','next'].forEach(k=>{document.querySelector(`label[for=${k}]`).textContent=M[k][0];$(k).placeholder=M[k][1]});$('modeHint').textContent=M.hint;$('modeHint').hidden=!M.hint}
 const waNum=t=>{let n=t.replace(/\D/g,'');if(n.startsWith('0'))n='6'+n;return n};
 function update(){
-  const d=getData();const msg=build(d);
+  applyMode();const d=getData();const msg=build(d);
   $('out').textContent=msg;$('cc').textContent=msg.length+' aksara';
   $('wa').href='https://wa.me/'+(d.tel?waNum(d.tel):'')+'?text='+encodeURIComponent(msg);
   $('wa').textContent=d.tel?'Hantar ke WhatsApp klien':'Hantar ke WhatsApp (pilih kontak)';
@@ -294,7 +309,7 @@ function update(){
   clearTimeout(update.t);update.t=setTimeout(()=>idb.set('draft',Object.assign(getData(),{id:curId})),600);
 }
 function load(d){F.forEach(k=>$(k).value=d[k]??'');renderCf(d.cf);curId=d.id||0;areas=JSON.parse(JSON.stringify(d.areas||[]));renderAreas();$('links').innerHTML='';(d.links&&d.links.length?d.links:[{l:'Video site',u:''}]).forEach(x=>addLink(x.l,x.u));update()}
-function blank(){load({tarikh:today(),masa:now(),tujuan:'Pemeriksaan tapak',status:''})}
+function blank(){load({tarikh:today(),masa:now(),tujuan:'Pemeriksaan tapak',status:'Lawatan pertama / survey'})}
 
 $('f').addEventListener('input',update);$('f').addEventListener('change',update);
 $('f').addEventListener('submit',e=>e.preventDefault());
@@ -321,7 +336,7 @@ function makePdf(d){
   [['Klien',d.klien],['Projek',d.projek],['Lokasi',d.lokasi],['Tarikh',fmtD(d.tarikh)+(d.masa?', '+d.masa:'')],['Tujuan',d.tujuan],['Status',(d.status||'')+(d.maju!==''?' ('+d.maju+'% siap)':'')]].filter(r=>String(r[1]||'').trim()).forEach(([k,v])=>{
     const L=doc.splitTextToSize(String(v),CW-30);need(L.length*5+1.5);doc.setTextColor(...MU);doc.setFont('helvetica','normal');doc.text(k,M,y);doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.text(L,M+30,y);y+=L.length*5+1.5});
   doc.setDrawColor(220,218,212);doc.line(M,y,W-M,y);y+=8;doc.setFont('helvetica','normal');
-  [['Pemerhatian',d.peme],['Isu ditemui',d.isu],['Tindakan / cadangan',d.cad],['Langkah seterusnya',d.next],...Object.entries(d.cf||{})].forEach(([t,v])=>{if(lines(v).length){sec(t);para(v)}});
+  const MD=mode(d);[[MD.peme[0],d.peme],[MD.isu[0],d.isu],[MD.cad[0],d.cad],[MD.next[0],d.next],...Object.entries(d.cf||{})].forEach(([t,v])=>{if(lines(v).length){sec(t);para(v)}});
   (d.areas||[]).filter(a=>a.photos.length||a.name.trim()).forEach(a=>{
     sec(a.name.trim()||'Ruang');cur=a.name.trim()||'Ruang';
     a.photos.forEach((p,j)=>{

@@ -1,5 +1,5 @@
 // Tukar VERSION setiap kali update fail supaya telefon ambil versi baru.
-const VERSION = 'sv-v4';
+const VERSION = 'sv-v5';
 const ASSETS = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 
@@ -15,7 +15,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   e.respondWith(
-    fetch(req).then(res => {
+    fetch(new URL(req.url).origin === location.origin ? new Request(req, { cache: 'no-cache' }) : req).then(res => {
       if (res.ok && (new URL(req.url).origin === location.origin || req.url.includes('fonts.g') || req.url.includes('cdnjs.cloudflare.com'))) {
         const copy = res.clone();
         caches.open(VERSION).then(c => c.put(req, copy));
