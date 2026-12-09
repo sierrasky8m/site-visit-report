@@ -30,6 +30,9 @@ CLAUDE.md
 ```
 
 ## Peraturan dev
+- DWIBAHASA (BM/EN) WAJIB: semua teks UI, toast, mesej WhatsApp & PDF ikut kamus `I.ms` / `I.en` dalam index.html. Teks statik guna `data-i` (teks), `data-ih` (HTML), `data-ip` (placeholder), `data-il` (optgroup label); teks dinamik guna `t('kunci')`. Tambah kunci di KEDUA-DUA bahasa. Jangan namakan pemboleh ubah tempatan `t` (bayangi fungsi terjemah).
+- Nilai pilihan Tujuan/Status disimpan dalam BM (stabil); paparan & laporan diterjemah melalui `opt()`.
+- Bahasa disimpan di localStorage `sv_lang` (ms/en). Ucapan pembuka/penutup kosong = ucapan asal ikut bahasa.
 - Ubah `index.html` sahaja untuk perubahan borang/mesej. Ruangan borang: array `F` + HTML dalam `<form id="f">` + fungsi `build()` (teks WhatsApp) + `makePdf()` (PDF).
 - Ruang & gambar: `renderAreas()`, `toImg()` (mampat gambar), state `areas`.
 - Jangan tukar nama key localStorage/IndexedDB (rekod lama akan hilang). Kalau perlu, buat migrasi.
@@ -48,6 +51,7 @@ Telefon: buka URL di Chrome → menu ⋮ → Install app / Add to Home screen. i
 
 ## Rekod tugasan
 - 2026-12-09: Versi pertama. Fail: index.html, manifest.webmanifest, sw.js, icons/*, CLAUDE.md. Belum: susun borang ikut format sebenar Faizal.
+- 2026-12-09: Dwibahasa BM/EN (suis kanan atas), laporan/PDF/mic ikut bahasa; ayat BM guna 'anda' (Versi 14, sw sv-v14).
 - 2026-12-09: Batal aliran PDF-terus-ke-nombor (revert 8501d10) atas permintaan Faizal; PDF kembali guna Web Share (pilih kontak). Skrip Drive kekal v1 (Versi 13, sw sv-v13).
 - 2026-12-09: Label 'Versi N' di header (selaraskan dengan VERSION sw.js setiap update) (sw sv-v11).
 - 2026-12-09: Toast jadi notis terapung (nampak di semua tab); butang uji tunjuk 'Sedang uji…' (sw sv-v10).

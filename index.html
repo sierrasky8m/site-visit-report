@@ -31,20 +31,25 @@ button,input,select,textarea{font:inherit;color:inherit}
 <body>
 
 <style>
-.top{background:#1d1f22;color:#f4f3f0;padding:calc(18px + env(safe-area-inset-top)) max(5vw,16px,env(safe-area-inset-right)) 22px max(5vw,16px,env(safe-area-inset-left));border-bottom:6px solid var(--acc);background-image:repeating-linear-gradient(135deg,transparent 0 22px,rgba(255,106,19,.07) 22px 44px)}
+.top{position:relative;background:#1d1f22;color:#f4f3f0;padding:calc(18px + env(safe-area-inset-top)) max(5vw,16px,env(safe-area-inset-right)) 22px max(5vw,16px,env(safe-area-inset-left));border-bottom:6px solid var(--acc);background-image:repeating-linear-gradient(135deg,transparent 0 22px,rgba(255,106,19,.07) 22px 44px)}
 .top h1{font-size:clamp(32px,6vw,48px);text-wrap:balance}
 .top p{margin:4px 0 0;color:#c9c8c3;font-size:15px}
 .tabs{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .tabs button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #4a4d52;background:transparent;color:#f4f3f0;font-weight:600;cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.lang{position:absolute;top:calc(14px + env(safe-area-inset-top));right:max(5vw,16px);display:flex;border:1px solid #4a4d52;border-radius:8px;overflow:hidden}
+.lang button{min-width:48px;min-height:40px;border:0;background:transparent;color:#f4f3f0;font-weight:700;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
+.top h1{padding-right:110px}
 </style>
 <header class="top">
-  <h1>Laporan Site Visit</h1>
-  <p>Isi lepas balik site, tampal link Google Drive, hantar terus ke klien. <span style="opacity:.6;font-size:13px">· Versi 13</span></p>
+  <div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="ms" aria-pressed="true">BM</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  <h1 data-i="appTitle">Laporan Site Visit</h1>
+  <p><span data-i="appSub">Isi selepas lawatan tapak, lampirkan link Google Drive dan hantar terus kepada klien.</span> <span style="opacity:.6;font-size:13px">· <span data-i="ver">Versi</span> 14</span></p>
   <div class="tabs" role="tablist">
-    <button id="tNew" aria-pressed="true">Laporan baru</button>
-    <button id="tHist" aria-pressed="false">Rekod (<span id="hc">0</span>)</button>
-    <button id="tSet" aria-pressed="false">Tetapan</button>
+    <button id="tNew" aria-pressed="true" data-i="tNew">Laporan baru</button>
+    <button id="tHist" aria-pressed="false"><span data-i="tHist">Rekod</span> (<span id="hc">0</span>)</button>
+    <button id="tSet" aria-pressed="false" data-i="tSet">Tetapan</button>
   </div>
 </header>
 
@@ -72,27 +77,27 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 <main class="wrap" id="vNew">
 <form class="card" id="f" autocomplete="off">
   <div class="sec">
-    <h2>Klien &amp; lokasi</h2>
+    <h2 data-i="hClient">Klien &amp; lokasi</h2>
     <div class="row">
-      <div><label for="klien">Nama klien</label><input id="klien" required></div>
-      <div><label for="tel">No. WhatsApp klien <span class="o">(pilihan)</span></label><input id="tel" inputmode="tel" placeholder="012-345 6789"></div>
+      <div><label for="klien" data-i="lKlien">Nama klien</label><input id="klien" required></div>
+      <div><label for="tel" data-ih="lTel">No. WhatsApp klien <span class="o">(pilihan)</span></label><input id="tel" inputmode="tel" placeholder="012-345 6789"></div>
     </div>
-    <label for="projek">Projek / tajuk kerja</label><input id="projek">
-    <label for="lokasi">Lokasi site</label><input id="lokasi">
+    <label for="projek" data-i="lProjek">Projek / tajuk kerja</label><input id="projek">
+    <label for="lokasi" data-i="lLokasi">Lokasi tapak</label><input id="lokasi">
     <div class="row">
-      <div><label for="tarikh">Tarikh lawatan</label><input id="tarikh" type="date"></div>
-      <div><label for="masa">Masa</label><input id="masa" type="time"></div>
+      <div><label for="tarikh" data-i="lTarikh">Tarikh lawatan</label><input id="tarikh" type="date"></div>
+      <div><label for="masa" data-i="lMasa">Masa</label><input id="masa" type="time"></div>
     </div>
-    <label for="tujuan">Tujuan lawatan</label>
-    <select id="tujuan"><option>Pemeriksaan tapak</option><option>Semakan kemajuan kerja</option><option>Ukur / survey</option><option>Serahan kerja</option><option>Aduan / pembaikan</option><option>Lain-lain</option></select>
+    <label for="tujuan" data-i="lTujuan">Tujuan lawatan</label>
+    <select id="tujuan"><option value="Pemeriksaan tapak">Pemeriksaan tapak</option><option value="Semakan kemajuan kerja">Semakan kemajuan kerja</option><option value="Ukur / survey">Ukur / survey</option><option value="Serahan kerja">Serahan kerja</option><option value="Aduan / pembaikan">Aduan / pembaikan</option><option value="Lain-lain">Lain-lain</option></select>
   </div>
 
   <div class="sec">
-    <h2>Dapatan</h2>
+    <h2 data-i="hFind">Dapatan</h2>
     <div class="row">
-      <div><label for="status">Status keseluruhan</label>
-        <select id="status"><option value="">— Tak perlu —</option><optgroup label="Sebelum kerja"><option>Lawatan pertama / survey</option><option>Menunggu sebut harga</option><option>Sebut harga dihantar</option><option>Menunggu kelulusan klien</option></optgroup><optgroup label="Semasa kerja"><option>Kerja sedang berjalan</option><option>Baik / ikut jadual</option><option>Perlu perhatian</option><option>Lewat dari jadual</option></optgroup><optgroup label="Selepas kerja"><option>Selesai</option><option>Serahan / handover</option></optgroup></select></div>
-      <div><label for="maju">Kemajuan kerja <span class="o">(%, kosongkan jika belum mula)</span></label><input id="maju" type="number" min="0" max="100" inputmode="numeric"></div>
+      <div><label for="status" data-i="lStatus">Status keseluruhan</label>
+        <select id="status"><option value="" data-i="stNone">— Tak perlu —</option><optgroup label="Sebelum kerja" data-il="gBefore"><option value="Lawatan pertama / survey">Lawatan pertama / survey</option><option value="Menunggu sebut harga">Menunggu sebut harga</option><option value="Sebut harga dihantar">Sebut harga dihantar</option><option value="Menunggu kelulusan klien">Menunggu kelulusan klien</option></optgroup><optgroup label="Semasa kerja" data-il="gDuring"><option value="Kerja sedang berjalan">Kerja sedang berjalan</option><option value="Baik / ikut jadual">Baik / ikut jadual</option><option value="Perlu perhatian">Perlu perhatian</option><option value="Lewat dari jadual">Lewat dari jadual</option></optgroup><optgroup label="Selepas kerja" data-il="gAfter"><option value="Selesai">Selesai</option><option value="Serahan / handover">Serahan / handover</option></optgroup></select></div>
+      <div><label for="maju" data-ih="lMaju">Kemajuan kerja <span class="o">(%, kosongkan jika belum mula)</span></label><input id="maju" type="number" min="0" max="100" inputmode="numeric"></div>
     </div>
     <p class="hint" id="modeHint" style="margin:10px 0 0"></p>
     <label for="peme">Pemerhatian</label><textarea id="peme" placeholder="Satu perkara satu baris"></textarea>
@@ -100,8 +105,8 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
     <label for="cad">Tindakan / cadangan</label><textarea id="cad"></textarea>
     <label for="next">Langkah seterusnya</label><textarea id="next" style="min-height:60px"></textarea>
     <div id="cfs"></div>
-    <button type="button" class="add" id="addCf">+ Tambah ruangan sendiri</button>
-    <p class="hint">Ruangan tambahan disimpan sebagai format kau untuk laporan akan datang.</p>
+    <button type="button" class="add" id="addCf" data-i="addCf">+ Tambah ruangan sendiri</button>
+    <p class="hint" data-i="cfHint">Ruangan tambahan disimpan sebagai format anda untuk laporan seterusnya.</p>
   </div>
 
   <style>
@@ -123,20 +128,20 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
   
   </style>
   <div class="sec">
-    <h2>Ruang &amp; gambar</h2>
-    <p class="hint" style="margin-top:0">Satu ruang boleh ada banyak gambar. Setiap gambar tulis penerangan, contohnya "Buat langsir masuk siling".</p>
+    <h2 data-i="hAreas">Ruang &amp; gambar</h2>
+    <p class="hint" style="margin-top:0" data-i="areasHint">Satu ruang boleh ada banyak gambar. Tulis penerangan untuk setiap gambar.</p>
     <div id="areas"></div>
-    <button type="button" class="add" id="addA">+ Tambah ruang</button>
-    <datalist id="areaList"><option>Ruang tamu</option><option>Ruang makan</option><option>Dapur</option><option>Bilik tidur utama</option><option>Bilik tidur 2</option><option>Bilik tidur 3</option><option>Bilik air</option><option>Tangga</option><option>Porch</option><option>Luar rumah</option><option>Bumbung</option></datalist>
+    <button type="button" class="add" id="addA" data-i="addA">+ Tambah ruang</button>
+    <datalist id="areaList"></datalist>
   </div>
 
   <div class="sec">
-    <h2>Link video &amp; gambar</h2>
+    <h2 data-i="hLinks">Link video &amp; gambar</h2>
     <div id="links"></div>
-    <button type="button" class="drv" id="drv">Buat folder Google Drive untuk klien ni</button>
-    <a class="drvOpen" id="drvOpen" href="#" target="_blank" rel="noopener" hidden>Buka folder untuk upload video &amp; gambar</a>
-    <button type="button" class="add" id="addL">+ Tambah link</button>
-    <p class="hint">Folder dibuat dalam Drive kau (folder "Laporan Site Visit") dan link terus masuk ke laporan. Klien boleh buka tanpa minta akses.</p>
+    <button type="button" class="drv" id="drv" data-i="drv">Buat folder Google Drive untuk klien ini</button>
+    <a class="drvOpen" id="drvOpen" href="#" target="_blank" rel="noopener" hidden data-i="drvOpen">Buka folder untuk upload video &amp; gambar</a>
+    <button type="button" class="add" id="addL" data-i="addL">+ Tambah link</button>
+    <p class="hint" data-i="linksHint">Folder dibuat dalam Drive anda (folder "Laporan Site Visit") dan link terus dimasukkan ke dalam laporan. Klien boleh buka tanpa minta akses.</p>
     <style>
     .drv{width:100%;margin-top:12px;min-height:48px;border-radius:8px;border:0;background:#1a73e8;color:#fff;font-weight:600;cursor:pointer;font-size:16px}
     .drv:disabled{opacity:.6}
@@ -162,13 +167,13 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 </style>
 <aside class="side">
   <div class="slip">
-    <h3>Mesej ke klien <small id="cc"></small></h3>
+    <h3><span data-i="hMsg">Mesej kepada klien</span> <small id="cc"></small></h3>
     <pre id="out"></pre>
     <div class="acts">
-      <button type="button" class="pdf" id="pdf">Hantar laporan PDF bergambar</button>
+      <button type="button" class="pdf" id="pdf" data-i="pdf">Hantar laporan PDF bergambar</button>
       <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Hantar ke WhatsApp</a>
-      <button type="button" id="copy">Salin teks</button>
-      <button type="button" class="pr" id="save">Simpan rekod</button>
+      <button type="button" id="copy" data-i="copy">Salin teks</button>
+      <button type="button" class="pr" id="save" data-i="save">Simpan rekod</button>
       <button type="button" id="reset" style="grid-column:1/-1">Kosongkan borang</button>
     </div>
   </div>
@@ -185,23 +190,23 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 [hidden]{display:none!important}
 </style>
 <section class="pane" id="vHist" hidden>
-  <h2 style="font-size:30px;margin-bottom:14px">Rekod laporan</h2>
-  <input id="q" placeholder="Cari klien / projek / lokasi" style="margin-bottom:14px">
+  <h2 style="font-size:30px;margin-bottom:14px" data-i="hHist">Rekod laporan</h2>
+  <input id="q" data-ip="qPh" placeholder="Cari klien / projek / lokasi" style="margin-bottom:14px">
   <ul class="hl" id="hl"></ul>
-  <p class="hint">Rekod disimpan dalam browser ni sahaja.</p>
+  <p class="hint" data-i="histHint">Rekod disimpan dalam peranti ini sahaja.</p>
 </section>
 
 <section class="pane" id="vSet" hidden>
   <div class="card">
-    <h2 style="font-size:26px">Tetapan pengirim</h2>
-    <label for="sNama">Nama kau</label><input id="sNama">
-    <label for="sSyk">Nama syarikat</label><input id="sSyk">
-    <label for="sTel">No. telefon</label><input id="sTel" inputmode="tel">
-    <label for="sPem">Ucapan pembuka</label><input id="sPem">
-    <label for="sPen">Ucapan penutup</label><input id="sPen">
-    <label for="sDrive">Link sambungan Google Drive <span class="o">(Web app URL dari Apps Script)</span></label><input id="sDrive" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/.../exec">
-    <button type="button" class="add" id="drvTest">Uji sambungan Drive</button>
-    <p class="hint">Disimpan automatik dan masuk dalam setiap mesej.</p>
+    <h2 style="font-size:26px" data-i="hSet">Tetapan pengirim</h2>
+    <label for="sNama" data-i="lsNama">Nama anda</label><input id="sNama">
+    <label for="sSyk" data-i="lsSyk">Nama syarikat</label><input id="sSyk">
+    <label for="sTel" data-i="lsTel">No. telefon</label><input id="sTel" inputmode="tel">
+    <label for="sPem" data-i="lsPem">Ucapan pembuka</label><input id="sPem" data-ip="defPem">
+    <label for="sPen" data-i="lsPen">Ucapan penutup</label><input id="sPen" data-ip="defPen">
+    <label for="sDrive" data-ih="lsDrive">Link sambungan Google Drive <span class="o">(Web app URL dari Apps Script)</span></label><input id="sDrive" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/.../exec">
+    <button type="button" class="add" id="drvTest" data-i="drvTest">Uji sambungan Drive</button>
+    <p class="hint" data-i="setHint">Disimpan secara automatik dan dimasukkan dalam setiap mesej. Biarkan ucapan kosong untuk guna ucapan asal mengikut bahasa.</p>
   </div>
 </section>
 
@@ -213,50 +218,127 @@ const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const F=['klien','tel','projek','lokasi','tarikh','masa','tujuan','status','maju','peme','isu','cad','next'];
 const S=['sNama','sSyk','sTel','sPem','sPen','sDrive'];
-const defSet={sDrive:'',sNama:'',sSyk:'',sTel:'',sPem:'Assalamualaikum / Salam sejahtera. Berikut laporan lawatan tapak untuk rujukan tuan/puan.',sPen:'Sebarang pertanyaan, boleh hubungi saya. Terima kasih.'};
+const defSet={sDrive:'',sNama:'',sSyk:'',sTel:'',sPem:'',sPen:''};
 let set=Object.assign({},defSet,store.get('sv_set',{}));
+/* ucapan asal lama (BM) -> kosong supaya ikut bahasa */
+if(set.sPem==='Assalamualaikum / Salam sejahtera. Berikut laporan lawatan tapak untuk rujukan tuan/puan.')set.sPem='';if(set.sPen==='Sebarang pertanyaan, boleh hubungi saya. Terima kasih.')set.sPen='';
 let cfLabels=store.get('sv_cf',[]);
 let hist=[];let areas=[];let curId=0;
 /* IndexedDB: rekod & draf (gambar terlalu besar untuk localStorage) */
 const idb=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('sv',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
   const tx=(m,f)=>open().then(db=>new Promise((res,rej)=>{const t=db.transaction('kv',m);const q=f(t.objectStore('kv'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)}));
-  return{get:k=>tx('readonly',s=>s.get(k)).catch(()=>undefined),set:(k,v)=>tx('readwrite',s=>s.put(v,k)).catch(()=>toast('Storan penuh — padam rekod lama.'))}})();
+  return{get:k=>tx('readonly',s=>s.get(k)).catch(()=>undefined),set:(k,v)=>tx('readwrite',s=>s.put(v,k)).catch(()=>toast(t('storFull')))}})();
 const saveHist=()=>idb.set('hist',hist);
 const pad=n=>String(n).padStart(2,'0');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const now=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmtD=s=>{if(!s)return'';const[y,m,d]=s.split('-');const b=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogos','Sep','Okt','Nov','Dis'];return +d+' '+b[+m-1]+' '+y};
-const toast=t=>{$('toast').textContent=t;clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').textContent='',4000)};
+const fmtD=s=>{if(!s)return'';const[y,m,d]=s.split('-');return +d+' '+t('months')[+m-1]+' '+y};
+/* ===== Bahasa / Language (BM, EN) ===== */
+const I={ms:{
+appTitle:'Laporan Site Visit',appSub:'Isi selepas lawatan tapak, lampirkan link Google Drive dan hantar terus kepada klien.',ver:'Versi',tNew:'Laporan baru',tHist:'Rekod',tSet:'Tetapan',
+hClient:'Klien & lokasi',lKlien:'Nama klien',lTel:'No. WhatsApp klien <span class="o">(pilihan)</span>',lProjek:'Projek / tajuk kerja',lLokasi:'Lokasi tapak',lTarikh:'Tarikh lawatan',lMasa:'Masa',lTujuan:'Tujuan lawatan',
+hFind:'Dapatan',lStatus:'Status keseluruhan',lMaju:'Kemajuan kerja <span class="o">(%, kosongkan jika belum mula)</span>',stNone:'— Tak perlu —',gBefore:'Sebelum kerja',gDuring:'Semasa kerja',gAfter:'Selepas kerja',
+addCf:'+ Tambah ruangan sendiri',cfHint:'Ruangan tambahan disimpan sebagai format anda untuk laporan seterusnya.',newCf:'Nama ruangan baru',cfPh:'cth: Keadaan cuaca',add:'Tambah',delCf:'Buang ruangan',
+hAreas:'Ruang & gambar',areasHint:'Satu ruang boleh ada banyak gambar. Tulis penerangan untuk setiap gambar.',addA:'+ Tambah ruang',
+areaPh:'Nama ruang (cth: Ruang tamu)',areaAria:'Nama ruang',delRoom:'Buang ruang',photo:'Gambar',descPh:'Penerangan gambar {n}, cth: buat langsir masuk siling',up:'↑ Naik',remove:'Buang',addP:'+ Tambah gambar',addPmany:' (boleh pilih banyak)',
+processing:'Memproses {n} gambar…',imgFail:'Satu gambar gagal dibaca.',added:'{n} gambar ditambah.',confirmRoom:'Tekan sekali lagi untuk buang ruang ini.',
+presets:['Ruang tamu','Ruang makan','Dapur','Bilik tidur utama','Bilik tidur 2','Bilik tidur 3','Bilik air','Tangga','Porch','Luar rumah','Bumbung'],
+hLinks:'Link video & gambar',drv:'Buat folder Google Drive untuk klien ini',drvOpen:'Buka folder untuk upload video & gambar',addL:'+ Tambah link',
+linksHint:'Folder dibuat dalam Drive anda (folder "Laporan Site Visit") dan link terus dimasukkan ke dalam laporan. Klien boleh buka tanpa minta akses.',
+linkPh:'Label (cth: Video tapak)',delLink:'Buang link',defLink:'Video tapak',folderLbl:'Folder gambar & video',notDrive:'Bukan link Google Drive',
+hMsg:'Mesej kepada klien',chars:'aksara',pdf:'Hantar laporan PDF bergambar',waC:'Hantar ke WhatsApp klien',waP:'Hantar ke WhatsApp (pilih kontak)',copy:'Salin teks',save:'Simpan rekod',reset:'Kosongkan borang',resetC:'Tekan sekali lagi untuk kosongkan',
+hHist:'Rekod laporan',qPh:'Cari klien / projek / lokasi',histHint:'Rekod disimpan dalam peranti ini sahaja.',open:'Buka',del:'Padam',delQ:'Padam?',empty:'Belum ada rekod.',
+hSet:'Tetapan pengirim',lsNama:'Nama anda',lsSyk:'Nama syarikat',lsTel:'No. telefon',lsPem:'Ucapan pembuka',lsPen:'Ucapan penutup',lsDrive:'Link sambungan Google Drive <span class="o">(Web app URL dari Apps Script)</span>',drvTest:'Uji sambungan Drive',
+setHint:'Disimpan secara automatik dan dimasukkan dalam setiap mesej. Biarkan ucapan kosong untuk guna ucapan asal mengikut bahasa.',
+defPem:'Assalamualaikum / Salam sejahtera. Berikut laporan lawatan tapak untuk rujukan tuan/puan.',defPen:'Sebarang pertanyaan, sila hubungi saya. Terima kasih.',
+needKlien:'Isi nama klien dahulu.',storFull:'Storan penuh — padam rekod lama.',
+drvNoSet:'Sambungan Drive belum disediakan. Isi dalam Tetapan.',drvMaking:'Sedang membuat folder…',drvOk:'Folder "{n}" siap dan link telah dimasukkan.',drvBadLink:'Link sambungan Drive dalam Tetapan tidak betul.',drvFail:'Gagal membuat folder. Semak internet / sambungan Drive.',
+testing:'Sedang menguji…',drvTestOk:'Sambungan Drive OK ✔',drvTestSetup:'Link mesti bermula https://script.google.com/… dan berakhir /exec',drvTestFail:'Tidak dapat sambung. Pastikan Deploy: Who has access = Anyone.',
+mic:'Cakap',micStop:'Berhenti',micNo:'Mic tidak disokong di sini. Tekan kotak dan guna butang mic pada papan kekunci iPhone.',micDeny:'Mic tidak dibenarkan. Guna butang mic pada papan kekunci iPhone.',micNoSpeech:'Tiada suara dikesan. Cuba lagi.',micErr:'Mic gagal ({n}). Guna mic pada papan kekunci.',micListen:'Sedang mendengar… cakap sekarang, tekan Berhenti bila siap.',
+copied:'Teks disalin.',selected:'Teks telah dipilih — tekan Copy.',cleared:' Borang telah dikosongkan. Edit semula di tab Rekod.',savedRec:'Disimpan dalam Rekod.',newForm:'Borang baru.',
+pdfNoLib:'Modul PDF belum dimuat. Buka app sekali dengan internet.',pdfFail:'Gagal membuat PDF: ',pdfSent:'PDF dihantar dan disimpan.',pdfNotSent:'Tidak dihantar. Data masih dalam borang.',pdfDl:'PDF dimuat turun.',
+rTitle:'LAPORAN LAWATAN TAPAK',rClient:'Klien',rProj:'Projek',rLoc:'Lokasi',rDate:'Tarikh',rPurp:'Tujuan',rStatus:'Status',rDone:'% siap',byRoom:'Butiran ikut ruang',room:'Ruang',noDesc:'(tiada penerangan)',photosInPdf:'(Gambar ada dalam laporan PDF)',vid:'Video & gambar',vidPdf:'Video & gambar (Google Drive)',link:'Link',openLink:'Buka link',cont:'(sambungan)',page:'Muka',file:'Laporan',
+months:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogos','Sep','Okt','Nov','Dis'],locale:'ms-MY',speech:'ms-MY',
+awal:{hint:'Mod lawatan pertama: tulis keadaan tapak dan kehendak klien. Satu perkara satu baris.',peme:['Keadaan semasa tapak','cth: Rumah teres 2 tingkat, keadaan umum baik\nSiling ruang tamu ada kesan bocor'],isu:['Kehendak klien','cth: Buat langsir masuk siling\nPindahkan aircon ruang tamu\nPecahkan dinding dapur'],cad:['Cadangan kerja','cth: Pasang siling plaster baru dengan lekuk langsir\nTukar pendawaian lama'],next:['Langkah seterusnya','cth: Hantar sebut harga dalam 3 hari bekerja']},
+biasa:{hint:'',peme:['Pemerhatian','cth: Kerja plaster siling 80% siap'],isu:['Isu ditemui','cth: Paip sinki dapur bocor'],cad:['Tindakan / cadangan','cth: Kontraktor baiki paip esok'],next:['Langkah seterusnya','cth: Lawatan seterusnya Isnin depan']},
+opt:{}
+},en:{
+appTitle:'Site Visit Report',appSub:'Fill in after the site visit, attach a Google Drive link and send it straight to the client.',ver:'Version',tNew:'New report',tHist:'Records',tSet:'Settings',
+hClient:'Client & location',lKlien:'Client name',lTel:'Client WhatsApp no. <span class="o">(optional)</span>',lProjek:'Project / job title',lLokasi:'Site location',lTarikh:'Visit date',lMasa:'Time',lTujuan:'Purpose of visit',
+hFind:'Findings',lStatus:'Overall status',lMaju:'Work progress <span class="o">(%, leave blank if not started)</span>',stNone:'— Not needed —',gBefore:'Before work',gDuring:'During work',gAfter:'After work',
+addCf:'+ Add custom field',cfHint:'Custom fields are saved as your format for future reports.',newCf:'New field name',cfPh:'e.g. Weather',add:'Add',delCf:'Remove field',
+hAreas:'Rooms & photos',areasHint:'Each room can have many photos. Write a description for each photo.',addA:'+ Add room',
+areaPh:'Room name (e.g. Living room)',areaAria:'Room name',delRoom:'Remove room',photo:'Photo',descPh:'Photo {n} description, e.g. recessed curtain track in ceiling',up:'↑ Up',remove:'Remove',addP:'+ Add photos',addPmany:' (select several)',
+processing:'Processing {n} photos…',imgFail:'One photo could not be read.',added:'{n} photos added.',confirmRoom:'Tap again to remove this room.',
+presets:['Living room','Dining room','Kitchen','Master bedroom','Bedroom 2','Bedroom 3','Bathroom','Staircase','Porch','Exterior','Roof'],
+hLinks:'Video & photo links',drv:'Create Google Drive folder for this client',drvOpen:'Open folder to upload videos & photos',addL:'+ Add link',
+linksHint:'The folder is created in your Drive ("Laporan Site Visit") and the link is added to the report. The client can open it without requesting access.',
+linkPh:'Label (e.g. Site video)',delLink:'Remove link',defLink:'Site video',folderLbl:'Photo & video folder',notDrive:'Not a Google Drive link',
+hMsg:'Message to client',chars:'characters',pdf:'Send PDF report with photos',waC:'Send to client WhatsApp',waP:'Send via WhatsApp (choose contact)',copy:'Copy text',save:'Save record',reset:'Clear form',resetC:'Tap again to clear',
+hHist:'Report records',qPh:'Search client / project / location',histHint:'Records are stored on this device only.',open:'Open',del:'Delete',delQ:'Delete?',empty:'No records yet.',
+hSet:'Sender settings',lsNama:'Your name',lsSyk:'Company name',lsTel:'Phone no.',lsPem:'Opening greeting',lsPen:'Closing note',lsDrive:'Google Drive connection link <span class="o">(Apps Script Web app URL)</span>',drvTest:'Test Drive connection',
+setHint:'Saved automatically and included in every message. Leave the greetings blank to use the default for each language.',
+defPem:'Dear Sir/Madam, please find below the site visit report for your reference.',defPen:'Should you have any questions, please contact me. Thank you.',
+needKlien:'Enter the client name first.',storFull:'Storage full — delete old records.',
+drvNoSet:'Drive connection is not set up. Fill it in under Settings.',drvMaking:'Creating folder…',drvOk:'Folder "{n}" created and link added.',drvBadLink:'The Drive connection link in Settings is invalid.',drvFail:'Could not create the folder. Check internet / Drive connection.',
+testing:'Testing…',drvTestOk:'Drive connection OK ✔',drvTestSetup:'The link must start with https://script.google.com/… and end with /exec',drvTestFail:'Cannot connect. Make sure Deploy: Who has access = Anyone.',
+mic:'Speak',micStop:'Stop',micNo:'Mic not supported here. Tap the box and use the mic on the iPhone keyboard.',micDeny:'Mic not allowed. Use the mic on the iPhone keyboard.',micNoSpeech:'No speech detected. Try again.',micErr:'Mic failed ({n}). Use the keyboard mic.',micListen:'Listening… speak now, tap Stop when done.',
+copied:'Text copied.',selected:'Text selected — tap Copy.',cleared:' Form cleared. Edit again in the Records tab.',savedRec:'Saved to Records.',newForm:'New form.',
+pdfNoLib:'PDF module not loaded yet. Open the app once with internet.',pdfFail:'Could not create PDF: ',pdfSent:'PDF sent and saved.',pdfNotSent:'Not sent. Data is still in the form.',pdfDl:'PDF downloaded.',
+rTitle:'SITE VISIT REPORT',rClient:'Client',rProj:'Project',rLoc:'Location',rDate:'Date',rPurp:'Purpose',rStatus:'Status',rDone:'% complete',byRoom:'Details by room',room:'Room',noDesc:'(no description)',photosInPdf:'(Photos are in the PDF report)',vid:'Videos & photos',vidPdf:'Videos & photos (Google Drive)',link:'Link',openLink:'Open link',cont:'(continued)',page:'Page',file:'Report',
+months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],locale:'en-MY',speech:'en-US',
+awal:{hint:'First-visit mode: describe the site condition and what the client wants. One item per line.',peme:['Current site condition','e.g. 2-storey terrace house, generally good condition\nLiving room ceiling has leak stains'],isu:['Client requirements','e.g. Recessed curtain track in ceiling\nRelocate living room aircon\nHack kitchen wall'],cad:['Proposed works','e.g. New plaster ceiling with curtain recess\nReplace old wiring'],next:['Next steps','e.g. Send quotation within 3 working days']},
+biasa:{hint:'',peme:['Observations','e.g. Ceiling plaster 80% complete'],isu:['Issues found','e.g. Kitchen sink pipe leaking'],cad:['Actions / recommendations','e.g. Contractor to fix the pipe tomorrow'],next:['Next steps','e.g. Next visit next Monday']},
+opt:{'Pemeriksaan tapak':'Site inspection','Semakan kemajuan kerja':'Progress check','Ukur / survey':'Measurement / survey','Serahan kerja':'Work handover','Aduan / pembaikan':'Complaint / repair','Lain-lain':'Other',
+'Lawatan pertama / survey':'First visit / survey','Menunggu sebut harga':'Awaiting quotation','Sebut harga dihantar':'Quotation sent','Menunggu kelulusan klien':'Awaiting client approval','Kerja sedang berjalan':'Work in progress','Baik / ikut jadual':'Good / on schedule','Perlu perhatian':'Needs attention','Lewat dari jadual':'Behind schedule','Selesai':'Completed','Serahan / handover':'Handover'}
+}};
+let lang=store.get('sv_lang','ms');if(!I[lang])lang='ms';
+const t=(k,n)=>{const v=I[lang][k]??I.ms[k]??k;return n===undefined?v:String(v).replace('{n}',n)};
+const opt=v=>I[lang].opt[v]||v;
+const greet=()=>(set.sPem||'').trim()||t('defPem');
+const closing=()=>(set.sPen||'').trim()||t('defPen');
+function applyLang(){
+  document.documentElement.lang=lang==='en'?'en':'ms';document.title=t('appTitle');
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll('[data-ih]').forEach(e=>e.innerHTML=t(e.dataset.ih));
+  document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));
+  document.querySelectorAll('[data-il]').forEach(e=>e.label=t(e.dataset.il));
+  document.querySelectorAll('#tujuan option[value],#status option[value]').forEach(o=>{if(o.value)o.textContent=opt(o.value)});
+  $('areaList').innerHTML=t('presets').map(p=>`<option value="${esc(p)}">`).join('');
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  $('reset').textContent=t('reset');
+}
+const toast=m=>{$('toast').textContent=m;clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').textContent='',4000)};
 
 /* custom fields */
 function renderCf(vals){
-  $('cfs').innerHTML=cfLabels.map((l,i)=>`<div class="cf"><div><label for="cf${i}">${esc(l)}</label><textarea id="cf${i}" style="min-height:60px">${esc((vals||{})[l]||'')}</textarea></div><button type="button" class="x" data-rc="${i}" aria-label="Buang ruangan ${esc(l)}">×</button></div>`).join('');
+  $('cfs').innerHTML=cfLabels.map((l,i)=>`<div class="cf"><div><label for="cf${i}">${esc(l)}</label><textarea id="cf${i}" style="min-height:60px">${esc((vals||{})[l]||'')}</textarea></div><button type="button" class="x" data-rc="${i}" aria-label="${esc(t('delCf'))} ${esc(l)}">×</button></div>`).join('');
 }
-$('addCf').onclick=()=>{$('cfs').insertAdjacentHTML('beforeend',`<div class="cf" id="cfNew"><div><label for="cfName">Nama ruangan baru</label><input id="cfName" placeholder="cth: Keadaan cuaca"></div><button type="button" class="x" id="cfOk" aria-label="Tambah">✓</button></div>`);$('addCf').hidden=true;$('cfName').focus();
+$('addCf').onclick=()=>{$('cfs').insertAdjacentHTML('beforeend',`<div class="cf" id="cfNew"><div><label for="cfName">${esc(t('newCf'))}</label><input id="cfName" placeholder="${esc(t('cfPh'))}"></div><button type="button" class="x" id="cfOk" aria-label="${esc(t('add'))}">✓</button></div>`);$('addCf').hidden=true;$('cfName').focus();
   const ok=()=>{const v=$('cfName').value.trim();const cur=getCf();if(v&&!cfLabels.includes(v)){cfLabels.push(v);store.set('sv_cf',cfLabels)}renderCf(cur);$('addCf').hidden=false;update()};
   $('cfOk').onclick=ok;$('cfName').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok()}}};
 $('cfs').addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;const cur=getCf();cfLabels.splice(+b.dataset.rc,1);store.set('sv_cf',cfLabels);renderCf(cur);update()});
 const getCf=()=>{const o={};cfLabels.forEach((l,i)=>{const el=$('cf'+i);if(el)o[l]=el.value});return o};
 
 /* links */
-function addLink(lbl,url){$('links').insertAdjacentHTML('beforeend',`<div class="lnk"><input class="ll" placeholder="Label (cth: Video site)" value="${esc(lbl||'')}"><input class="lu" type="url" inputmode="url" placeholder="https://drive.google.com/..." value="${esc(url||'')}"><button type="button" class="x" aria-label="Buang link">×</button></div>`)}
+function addLink(lbl,url){$('links').insertAdjacentHTML('beforeend',`<div class="lnk"><input class="ll" placeholder="${esc(t('linkPh'))}" value="${esc(lbl||'')}"><input class="lu" type="url" inputmode="url" placeholder="https://drive.google.com/..." value="${esc(url||'')}"><button type="button" class="x" aria-label="${esc(t('delLink'))}">×</button></div>`)}
 $('addL').onclick=()=>{addLink('','');update()};
-$('links').addEventListener('click',e=>{if(e.target.classList.contains('x')){e.target.parentElement.remove();if(!$('links').children.length)addLink('Video site','');update()}});
+$('links').addEventListener('click',e=>{if(e.target.classList.contains('x')){e.target.parentElement.remove();if(!$('links').children.length)addLink(t('defLink'),'');update()}});
 /* Google Drive: buat folder klien melalui Apps Script milik pengguna */
 async function drvCall(name){const u=(set.sDrive||'').trim();if(!/^https:\/\/script\.google\.com\/.+\/exec/.test(u))throw new Error('setup');
   const res=await fetch(u+'?name='+encodeURIComponent(name),{redirect:'follow'});const j=await res.json();if(!j.ok)throw new Error(j.error||'gagal');return j}
 function showDrvOpen(){const r=getLinks().find(x=>/drive\.google\.com\/drive\/folders\//.test(x.u));$('drvOpen').hidden=!r;if(r)$('drvOpen').href=r.u}
-$('drv').onclick=async()=>{const k=$('klien').value.trim();if(!k){toast('Isi nama klien dulu.');$('klien').focus();return}
-  if(!(set.sDrive||'').trim()){toast('Sambungan Drive belum disediakan. Isi dalam Tetapan.');show('Set');$('sDrive').focus();return}
+$('drv').onclick=async()=>{const k=$('klien').value.trim();if(!k){toast(t('needKlien'));$('klien').focus();return}
+  if(!(set.sDrive||'').trim()){toast(t('drvNoSet'));show('Set');$('sDrive').focus();return}
   const name=[k,$('projek').value.trim()||$('lokasi').value.trim()].filter(Boolean).join(' - ')+' ('+($('tarikh').value||today())+')';
-  const b=$('drv');b.disabled=true;b.textContent='Sedang buat folder…';
+  const b=$('drv');b.disabled=true;b.textContent=t('drvMaking');
   try{const j=await drvCall(name);const rows=[...$('links').children];let row=rows.find(r=>!r.querySelector('.lu').value.trim());
     if(!row){addLink('','');row=$('links').lastElementChild}
-    row.querySelector('.ll').value='Folder gambar & video';row.querySelector('.lu').value=j.url;update();toast('Folder "'+j.name+'" siap & link dah masuk.')}
-  catch(e){toast(e.message==='setup'?'Link sambungan Drive dalam Tetapan tak betul.':'Gagal buat folder. Semak internet / sambungan Drive.')}
-  finally{b.disabled=false;b.textContent='Buat folder Google Drive untuk klien ni'}};
-$('drvTest').onclick=async()=>{const b=$('drvTest');b.disabled=true;b.textContent='Sedang uji…';try{await drvCall('');toast('Sambungan Drive OK ✔')}catch(e){toast(e.message==='setup'?'Link mesti bermula https://script.google.com/… dan berakhir /exec':'Tak dapat sambung. Pastikan Deploy: Who has access = Anyone.')}finally{b.disabled=false;b.textContent='Uji sambungan Drive'}};
+    row.querySelector('.ll').value=t('folderLbl');row.querySelector('.lu').value=j.url;update();toast(t('drvOk',j.name))}
+  catch(e){toast(e.message==='setup'?t('drvBadLink'):t('drvFail'))}
+  finally{b.disabled=false;b.textContent=t('drv')}};
+$('drvTest').onclick=async()=>{const b=$('drvTest');b.disabled=true;b.textContent=t('testing');try{await drvCall('');toast(t('drvTestOk'))}catch(e){toast(e.message==='setup'?t('drvTestSetup'):t('drvTestFail'))}finally{b.disabled=false;b.textContent=t('drvTest')}};
 const getLinks=()=>[...$('links').children].map(r=>({l:r.querySelector('.ll').value.trim(),u:r.querySelector('.lu').value.trim()}));
 
 /* ruang & gambar */
@@ -264,18 +346,18 @@ const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
 function mic(btn,ta){
   if(rec){rec.stop();return}
-  if(!SR){toast('Mic tak disokong di sini. Tekan kotak, guna butang mic pada keyboard iPhone.');ta.focus();return}
-  rec=new SR();rec.lang='ms-MY';rec.interimResults=true;rec.continuous=true;
+  if(!SR){toast(t('micNo'));ta.focus();return}
+  rec=new SR();rec.lang=t('speech');rec.interimResults=true;rec.continuous=true;
   const base=ta.value.trim()?ta.value.replace(/\s*$/,' '):'';let fin='';
   rec.onresult=e=>{let tmp='';for(let k=e.resultIndex;k<e.results.length;k++){const t=e.results[k][0].transcript;if(e.results[k].isFinal)fin+=t+' ';else tmp+=t}ta.value=(base+fin+tmp).replace(/\s+$/,tmp?'':' ');ta.dispatchEvent(new Event('input',{bubbles:true}))};
-  rec.onerror=e=>toast(e.error==='not-allowed'||e.error==='service-not-allowed'?'Mic tak dibenarkan. Guna butang mic pada keyboard iPhone.':e.error==='no-speech'?'Tak dengar suara. Cuba lagi.':'Mic gagal ('+e.error+'). Guna mic pada keyboard.');
-  rec.onend=()=>{rec=null;btn.classList.remove('on');btn.innerHTML=MIC+'Cakap';ta.value=ta.value.trim();ta.dispatchEvent(new Event('input',{bubbles:true}))};
-  try{rec.start();btn.classList.add('on');btn.innerHTML=MIC+'Berhenti';toast('Sedang dengar… cakap sekarang, tekan Berhenti bila siap.')}catch(err){rec=null;toast('Mic gagal. Guna mic pada keyboard iPhone.')}
+  rec.onerror=e=>toast(e.error==='not-allowed'||e.error==='service-not-allowed'?t('micDeny'):e.error==='no-speech'?t('micNoSpeech'):t('micErr',e.error));
+  rec.onend=()=>{rec=null;btn.classList.remove('on');btn.innerHTML=MIC+esc(t('mic'));ta.value=ta.value.trim();ta.dispatchEvent(new Event('input',{bubbles:true}))};
+  try{rec.start();btn.classList.add('on');btn.innerHTML=MIC+esc(t('micStop'));toast(t('micListen'))}catch(err){rec=null;toast(t('micDeny'))}
 }
 function renderAreas(){
-  $('areas').innerHTML=areas.map((a,i)=>`<div class="area"><div class="ah"><input class="an" data-a="${i}" list="areaList" placeholder="Nama ruang (cth: Ruang tamu)" value="${esc(a.name)}" aria-label="Nama ruang"><button type="button" class="x" data-ra="${i}" aria-label="Buang ruang">×</button></div>`+
-    a.photos.map((p,j)=>`<div class="pi"><div class="pimg"><img src="${esc(p.img)}" alt="Gambar ${j+1}"><span>${j+1}</span></div><div class="pd"><textarea data-a="${i}" data-p="${j}" placeholder="Penerangan gambar ${j+1}, cth: buat langsir masuk siling" aria-label="Penerangan gambar ${j+1}">${esc(p.desc)}</textarea><div class="pb"><button type="button" class="mic" data-mic="${i}-${j}">${MIC}Cakap</button><button type="button" data-up="${i}-${j}" ${j?'':'disabled'} aria-label="Naikkan">↑ Naik</button><button type="button" data-rp="${i}-${j}">Buang</button></div></div></div>`).join('')+
-    `<label class="addp">+ Tambah gambar${a.photos.length?'':' (boleh pilih banyak)'}<input type="file" accept="image/*" multiple data-f="${i}" hidden></label></div>`).join('');
+  $('areas').innerHTML=areas.map((a,i)=>`<div class="area"><div class="ah"><input class="an" data-a="${i}" list="areaList" placeholder="${esc(t('areaPh'))}" value="${esc(a.name)}" aria-label="${esc(t('areaAria'))}"><button type="button" class="x" data-ra="${i}" aria-label="${esc(t('delRoom'))}">×</button></div>`+
+    a.photos.map((p,j)=>`<div class="pi"><div class="pimg"><img src="${esc(p.img)}" alt="${esc(t('photo'))} ${j+1}"><span>${j+1}</span></div><div class="pd"><textarea data-a="${i}" data-p="${j}" placeholder="${esc(t('descPh',j+1))}" aria-label="${esc(t('descPh',j+1))}">${esc(p.desc)}</textarea><div class="pb"><button type="button" class="mic" data-mic="${i}-${j}">${MIC}${esc(t('mic'))}</button><button type="button" data-up="${i}-${j}" ${j?'':'disabled'} aria-label="${esc(t('up'))}">${esc(t('up'))}</button><button type="button" data-rp="${i}-${j}">${esc(t('remove'))}</button></div></div></div>`).join('')+
+    `<label class="addp">${esc(t('addP'))}${a.photos.length?'':esc(t('addPmany'))}<input type="file" accept="image/*" multiple data-f="${i}" hidden></label></div>`).join('');
 }
 async function toImg(file){
   const url=URL.createObjectURL(file);
@@ -287,13 +369,13 @@ async function toImg(file){
   }finally{URL.revokeObjectURL(url)}
 }
 $('addA').onclick=()=>{areas.push({name:'',photos:[]});renderAreas();const L=$('areas').querySelectorAll('.an');L[L.length-1].focus();update()};
-$('areas').addEventListener('input',e=>{const t=e.target,i=+t.dataset.a;if(!areas[i])return;if(t.classList.contains('an'))areas[i].name=t.value;else if(t.dataset.p!==undefined)areas[i].photos[+t.dataset.p].desc=t.value});
-$('areas').addEventListener('change',async e=>{const t=e.target;if(t.dataset.f===undefined)return;const i=+t.dataset.f,fs=[...t.files];if(!fs.length)return;
-  toast('Memproses '+fs.length+' gambar…');
-  for(const f of fs){try{areas[i].photos.push(await toImg(f))}catch(err){toast('Satu gambar gagal dibaca.')}}
-  renderAreas();update();toast(fs.length+' gambar ditambah.')});
+$('areas').addEventListener('input',e=>{const el=e.target,i=+el.dataset.a;if(!areas[i])return;if(el.classList.contains('an'))areas[i].name=el.value;else if(el.dataset.p!==undefined)areas[i].photos[+el.dataset.p].desc=el.value});
+$('areas').addEventListener('change',async e=>{const el=e.target;if(el.dataset.f===undefined)return;const i=+el.dataset.f,fs=[...el.files];if(!fs.length)return;
+  toast(t('processing',fs.length));
+  for(const f of fs){try{areas[i].photos.push(await toImg(f))}catch(err){toast(t('imgFail'))}}
+  renderAreas();update();toast(t('added',fs.length))});
 $('areas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.ra!==undefined){const i=+b.dataset.ra;if(areas[i].photos.length&&!b.dataset.c){b.dataset.c=1;b.textContent='?';toast('Tekan sekali lagi untuk buang ruang ni.');return}areas.splice(i,1)}
+  if(b.dataset.ra!==undefined){const i=+b.dataset.ra;if(areas[i].photos.length&&!b.dataset.c){b.dataset.c=1;b.textContent='?';toast(t('confirmRoom'));return}areas.splice(i,1)}
   else if(b.dataset.mic){const[i,j]=b.dataset.mic.split('-');mic(b,$('areas').querySelector(`textarea[data-a="${i}"][data-p="${j}"]`));return}
   else if(b.dataset.rp){const[i,j]=b.dataset.rp.split('-').map(Number);areas[i].photos.splice(j,1)}
   else if(b.dataset.up){const[i,j]=b.dataset.up.split('-').map(Number);const P=areas[i].photos;[P[j-1],P[j]]=[P[j],P[j-1]]}
@@ -305,123 +387,115 @@ const block=(title,t)=>{const L=lines(t);if(!L.length)return'';return `\n*${titl
 function getData(){const d={};F.forEach(k=>d[k]=$(k).value);d.cf=getCf();d.links=getLinks();d.areas=areas;return d}
 function build(d){
   let m='';
-  if(set.sPem)m+=set.sPem+'\n\n';
-  m+='*LAPORAN LAWATAN TAPAK*\n';
-  m+=`Klien: ${d.klien||'-'}\n`;
-  if(d.projek)m+=`Projek: ${d.projek}\n`;
-  if(d.lokasi)m+=`Lokasi: ${d.lokasi}\n`;
-  m+=`Tarikh: ${fmtD(d.tarikh)||'-'}${d.masa?', '+d.masa:''}\n`;
-  m+=`Tujuan: ${d.tujuan}\n`;
-  if(d.status||d.maju!=='')m+=`Status: ${d.status||'-'}${d.maju!==''?` (${d.maju}% siap)`:''}\n`;
+  m+=greet()+'\n\n';
+  m+=`*${t('rTitle')}*\n`;
+  m+=`${t('rClient')}: ${d.klien||'-'}\n`;
+  if(d.projek)m+=`${t('rProj')}: ${d.projek}\n`;
+  if(d.lokasi)m+=`${t('rLoc')}: ${d.lokasi}\n`;
+  m+=`${t('rDate')}: ${fmtD(d.tarikh)||'-'}${d.masa?', '+d.masa:''}\n`;
+  m+=`${t('rPurp')}: ${opt(d.tujuan)}\n`;
+  if(d.status||d.maju!=='')m+=`${t('rStatus')}: ${opt(d.status)||'-'}${d.maju!==''?` (${d.maju}${t('rDone')})`:''}\n`;
   const M=mode(d);m+=block(M.peme[0],d.peme)+block(M.isu[0],d.isu)+block(M.cad[0],d.cad)+block(M.next[0],d.next);
   Object.entries(d.cf||{}).forEach(([k,v])=>m+=block(k,v));
   const A=(d.areas||[]).filter(a=>a.photos.some(p=>p.desc.trim())||a.name.trim());
-  if(A.length){m+='\n*Butiran ikut ruang*\n';A.forEach(a=>{m+=`\n_${a.name.trim()||'Ruang'}_\n`+a.photos.map((p,j)=>`${j+1}. ${p.desc.trim()||'(tiada penerangan)'}`).join('\n')+'\n'});
-    if(A.some(a=>a.photos.length))m+='\n(Gambar ada dalam laporan PDF)\n'}
+  if(A.length){m+=`\n*${t('byRoom')}*\n`;A.forEach(a=>{m+=`\n_${a.name.trim()||t('room')}_\n`+a.photos.map((p,j)=>`${j+1}. ${p.desc.trim()||t('noDesc')}`).join('\n')+'\n'});
+    if(A.some(a=>a.photos.length))m+='\n'+t('photosInPdf')+'\n'}
   const ls=(d.links||[]).filter(x=>x.u);
-  if(ls.length){m+='\n*Video & gambar*\n'+ls.map(x=>`▶ ${x.l||'Link'}: ${x.u}`).join('\n')+'\n'}
-  if(set.sPen)m+='\n'+set.sPen+'\n';
+  if(ls.length){m+=`\n*${t('vid')}*\n`+ls.map(x=>`▶ ${x.l||t('link')}: ${x.u}`).join('\n')+'\n'}
+  m+='\n'+closing()+'\n';
   const sig=[set.sNama,set.sSyk,set.sTel].filter(Boolean);
   if(sig.length)m+='\n'+sig.join('\n');
   return m.replace(/\n{3,}/g,'\n\n').trim();
 }
-const MODES={
-  awal:{hint:'Mod lawatan pertama: tulis keadaan tapak dan apa klien nak buat. Satu perkara satu baris.',
-    peme:['Keadaan semasa tapak','cth: Rumah teres 2 tingkat, keadaan umum baik\nSiling ruang tamu ada kesan bocor'],
-    isu:['Kehendak klien','cth: Nak buat langsir masuk siling\nNak relocate aircon ruang tamu\nNak pecah dinding dapur'],
-    cad:['Cadangan kerja','cth: Pasang siling plaster baru dengan lekuk langsir\nTukar wiring lama'],
-    next:['Langkah seterusnya','cth: Hantar sebut harga dalam 3 hari bekerja']},
-  biasa:{hint:'',
-    peme:['Pemerhatian','cth: Kerja plaster siling 80% siap'],
-    isu:['Isu ditemui','cth: Paip sinki dapur bocor'],
-    cad:['Tindakan / cadangan','cth: Kontraktor baiki paip esok'],
-    next:['Langkah seterusnya','cth: Lawatan seterusnya Isnin depan']}};
 const AWAL=['','Lawatan pertama / survey','Menunggu sebut harga','Sebut harga dihantar','Menunggu kelulusan klien'];
-const mode=d=>MODES[AWAL.includes(d.status)?'awal':'biasa'];
+const mode=d=>t(AWAL.includes(d.status)?'awal':'biasa');
 function applyMode(){const M=mode({status:$('status').value});['peme','isu','cad','next'].forEach(k=>{document.querySelector(`label[for=${k}]`).textContent=M[k][0];$(k).placeholder=M[k][1]});$('modeHint').textContent=M.hint;$('modeHint').hidden=!M.hint}
 const waNum=t=>{let n=t.replace(/\D/g,'');if(n.startsWith('0'))n='6'+n;return n};
 function update(){
   applyMode();const d=getData();const msg=build(d);
-  $('out').textContent=msg;$('cc').textContent=msg.length+' aksara';
+  $('out').textContent=msg;$('cc').textContent=msg.length+' '+t('chars');
   $('wa').href='https://wa.me/'+(d.tel?waNum(d.tel):'')+'?text='+encodeURIComponent(msg);
-  $('wa').textContent=d.tel?'Hantar ke WhatsApp klien':'Hantar ke WhatsApp (pilih kontak)';
-  showDrvOpen();[...$('links').children].forEach(r=>{const u=r.querySelector('.lu');const bad=u.value&&!/^https:\/\/(drive|docs)\.google\.com\//.test(u.value.trim());u.classList.toggle('bad',bad);u.title=bad?'Bukan link Google Drive':''});
+  $('wa').textContent=d.tel?t('waC'):t('waP');
+  showDrvOpen();[...$('links').children].forEach(r=>{const u=r.querySelector('.lu');const bad=u.value&&!/^https:\/\/(drive|docs)\.google\.com\//.test(u.value.trim());u.classList.toggle('bad',bad);u.title=bad?t('notDrive'):''});
   clearTimeout(update.t);update.t=setTimeout(()=>idb.set('draft',Object.assign(getData(),{id:curId})),600);
 }
-function load(d){F.forEach(k=>$(k).value=d[k]??'');renderCf(d.cf);curId=d.id||0;areas=JSON.parse(JSON.stringify(d.areas||[]));renderAreas();$('links').innerHTML='';(d.links&&d.links.length?d.links:[{l:'Video site',u:''}]).forEach(x=>addLink(x.l,x.u));update()}
+function load(d){F.forEach(k=>$(k).value=d[k]??'');renderCf(d.cf);curId=d.id||0;areas=JSON.parse(JSON.stringify(d.areas||[]));renderAreas();$('links').innerHTML='';(d.links&&d.links.length?d.links:[{l:t('defLink'),u:''}]).forEach(x=>addLink(x.l,x.u));update()}
 function blank(){load({tarikh:today(),masa:now(),tujuan:'Pemeriksaan tapak',status:'Lawatan pertama / survey'})}
 
 $('f').addEventListener('input',update);$('f').addEventListener('change',update);
 $('f').addEventListener('submit',e=>e.preventDefault());
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').textContent);if($('klien').value.trim())done('Teks disalin.');else toast('Teks disalin.')}catch(e){const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Teks dah dipilih — tekan Copy.')}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').textContent);if($('klien').value.trim())done(t('copied'));else toast(t('copied'))}catch(e){const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast(t('selected'))}};
 /* simpan rekod: kemas kini rekod sama jika dah wujud */
 function saveRec(){const d=JSON.parse(JSON.stringify(getData()));if(!d.klien.trim())return false;
-  if(!curId)curId=Date.now();d.id=curId;d.saved=new Date().toLocaleString('ms-MY');
+  if(!curId)curId=Date.now();d.id=curId;d.saved=new Date().toLocaleString(t('locale'));
   const i=hist.findIndex(h=>h.id===curId);i>=0?hist[i]=d:hist.unshift(d);saveHist();renderHist();return true}
 /* lepas hantar/simpan: rekod disimpan, borang kosong untuk klien seterusnya */
-function done(msg){saveRec();setTimeout(()=>{blank();scrollTo(0,0);toast(msg+' Borang dah kosong. Edit semula di tab Rekod.')},700)}
-$('save').onclick=()=>{if(!$('klien').value.trim()){toast('Isi nama klien dulu.');$('klien').focus();return}done('Disimpan dalam Rekod.')};
-$('wa').addEventListener('click',e=>{if(!$('klien').value.trim()){e.preventDefault();toast('Isi nama klien dulu.');$('klien').focus();return}done('Disimpan dalam Rekod.')});
+function done(msg){saveRec();setTimeout(()=>{blank();scrollTo(0,0);toast(msg+t('cleared'))},700)}
+$('save').onclick=()=>{if(!$('klien').value.trim()){toast(t('needKlien'));$('klien').focus();return}done(t('savedRec'))};
+$('wa').addEventListener('click',e=>{if(!$('klien').value.trim()){e.preventDefault();toast(t('needKlien'));$('klien').focus();return}done(t('savedRec'))});
 
 /* PDF bergambar */
 function makePdf(d){
   const{jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4',compress:true});
   const W=210,H=297,M=14,CW=W-2*M,OR=[255,106,19],INK=[29,31,34],MU=[98,101,107];let y=0,cur='';
   const head=()=>{doc.setFillColor(...INK);doc.rect(0,0,W,22,'F');doc.setFillColor(...OR);doc.rect(0,22,W,1.5,'F');
-    doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text('LAPORAN LAWATAN TAPAK',M,11);
+    doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text(t('rTitle'),M,11);
     doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(set.sSyk||set.sNama||'',M,17);doc.text(fmtD(d.tarikh),W-M,11,{align:'right'});
-    if(d.klien)doc.text(d.klien,W-M,17,{align:'right'});y=32;if(cur){doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(...MU);doc.text(cur+' (sambungan)',M+4,y);y+=6;doc.setFont('helvetica','normal');doc.setTextColor(...INK)}};
+    if(d.klien)doc.text(d.klien,W-M,17,{align:'right'});y=32;if(cur){doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(...MU);doc.text(cur+' '+t('cont'),M+4,y);y+=6;doc.setFont('helvetica','normal');doc.setTextColor(...INK)}};
   const need=h=>{if(y+h>H-16){doc.addPage();head()}};
-  const sec=t=>{need(16);doc.setFillColor(...OR);doc.rect(M,y-4.2,1.4,5.6,'F');doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(...INK);doc.text(t,M+4,y);y+=6.5;doc.setFontSize(10);doc.setFont('helvetica','normal')};
-  const para=t=>{const ls=lines(t);ls.forEach((s,i)=>{const L=doc.splitTextToSize((ls.length>1?(i+1)+'. ':'')+s,CW-4);need(L.length*5);doc.text(L,M+4,y);y+=L.length*5});y+=4};
+  const sec=ttl=>{need(16);doc.setFillColor(...OR);doc.rect(M,y-4.2,1.4,5.6,'F');doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(...INK);doc.text(ttl,M+4,y);y+=6.5;doc.setFontSize(10);doc.setFont('helvetica','normal')};
+  const para=txt=>{const ls=lines(txt);ls.forEach((s,i)=>{const L=doc.splitTextToSize((ls.length>1?(i+1)+'. ':'')+s,CW-4);need(L.length*5);doc.text(L,M+4,y);y+=L.length*5});y+=4};
   head();doc.setFontSize(10);
-  [['Klien',d.klien],['Projek',d.projek],['Lokasi',d.lokasi],['Tarikh',fmtD(d.tarikh)+(d.masa?', '+d.masa:'')],['Tujuan',d.tujuan],['Status',(d.status||'')+(d.maju!==''?' ('+d.maju+'% siap)':'')]].filter(r=>String(r[1]||'').trim()).forEach(([k,v])=>{
+  [[t('rClient'),d.klien],[t('rProj'),d.projek],[t('rLoc'),d.lokasi],[t('rDate'),fmtD(d.tarikh)+(d.masa?', '+d.masa:'')],[t('rPurp'),opt(d.tujuan)],[t('rStatus'),opt(d.status||'')+(d.maju!==''?' ('+d.maju+t('rDone')+')':'')]].filter(r=>String(r[1]||'').trim()).forEach(([k,v])=>{
     const L=doc.splitTextToSize(String(v),CW-30);need(L.length*5+1.5);doc.setTextColor(...MU);doc.setFont('helvetica','normal');doc.text(k,M,y);doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.text(L,M+30,y);y+=L.length*5+1.5});
   doc.setDrawColor(220,218,212);doc.line(M,y,W-M,y);y+=8;doc.setFont('helvetica','normal');
   const MD=mode(d);[[MD.peme[0],d.peme],[MD.isu[0],d.isu],[MD.cad[0],d.cad],[MD.next[0],d.next],...Object.entries(d.cf||{})].forEach(([t,v])=>{if(lines(v).length){sec(t);para(v)}});
   (d.areas||[]).filter(a=>a.photos.length||a.name.trim()).forEach(a=>{
-    sec(a.name.trim()||'Ruang');cur=a.name.trim()||'Ruang';
+    sec(a.name.trim()||t('room'));cur=a.name.trim()||t('room');
     a.photos.forEach((p,j)=>{
       const bw=80,room=H-16-y-6,bh=room<64&&room>=44?room:64,r=Math.min(bw/(p.w||4),bh/(p.h||3)),iw=(p.w||4)*r,ih=(p.h||3)*r;
       const tx=M+4+bw+6,tw=CW-4-bw-6;const L=doc.splitTextToSize(p.desc.trim()||'-',tw);
       const h=Math.max(ih,7+L.length*5);need(h+6);
       doc.setFillColor(244,243,240);doc.rect(M+4,y,bw,ih,'F');doc.addImage(p.img,'JPEG',M+4+(bw-iw)/2,y,iw,ih,undefined,'FAST');
-      doc.setFont('helvetica','bold');doc.setTextColor(...OR);doc.text('Gambar '+(j+1),tx,y+4);
+      doc.setFont('helvetica','bold');doc.setTextColor(...OR);doc.text(t('photo')+' '+(j+1),tx,y+4);
       doc.setFont('helvetica','normal');doc.setTextColor(...INK);doc.text(L,tx,y+10);y+=h+6});
     y+=2;cur=''});
   const ls=(d.links||[]).filter(x=>x.u);
-  if(ls.length){sec('Video & gambar (Google Drive)');ls.forEach(x=>{need(11);doc.setTextColor(26,92,200);doc.setFont('helvetica','bold');doc.textWithLink('> '+(x.l||'Buka link'),M+4,y,{url:x.u});y+=4.5;
+  if(ls.length){sec(t('vidPdf'));ls.forEach(x=>{need(11);doc.setTextColor(26,92,200);doc.setFont('helvetica','bold');doc.textWithLink('> '+(x.l||t('openLink')),M+4,y,{url:x.u});y+=4.5;
     doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...MU);const L=doc.splitTextToSize(x.u,CW-4);doc.text(L,M+4,y);y+=L.length*3.6+3;doc.setFontSize(10)})}
-  if(set.sPen||set.sNama){y+=2;need(20);doc.setTextColor(...INK);if(set.sPen){const L=doc.splitTextToSize(set.sPen,CW);doc.text(L,M,y);y+=L.length*5+3}
+  {y+=2;need(20);doc.setTextColor(...INK);{const L=doc.splitTextToSize(closing(),CW);doc.text(L,M,y);y+=L.length*5+3}
     doc.setFont('helvetica','bold');[set.sNama,set.sSyk,set.sTel].filter(Boolean).forEach(s=>{doc.text(s,M,y);y+=5})}
-  const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...MU);doc.text('Muka '+i+' / '+n,W-M,H-8,{align:'right'});if(set.sTel)doc.text((set.sNama?set.sNama+' · ':'')+set.sTel,M,H-8)}
+  const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...MU);doc.text(t('page')+' '+i+' / '+n,W-M,H-8,{align:'right'});if(set.sTel)doc.text((set.sNama?set.sNama+' · ':'')+set.sTel,M,H-8)}
   return doc.output('blob');
 }
 $('pdf').onclick=()=>{const d=getData();
-  if(!d.klien.trim()){toast('Isi nama klien dulu.');$('klien').focus();return}
-  if(!window.jspdf){toast('Modul PDF belum dimuat. Buka app sekali dengan internet.');return}
-  let blob;try{blob=makePdf(d)}catch(e){toast('Gagal buat PDF: '+e.message);return}
-  const name=('Laporan '+d.klien+' '+d.tarikh).replace(/[^\w\- ]+/g,'').replace(/\s+/g,' ').trim()+'.pdf';
+  if(!d.klien.trim()){toast(t('needKlien'));$('klien').focus();return}
+  if(!window.jspdf){toast(t('pdfNoLib'));return}
+  let blob;try{blob=makePdf(d)}catch(e){toast(t('pdfFail')+e.message);return}
+  const name=(t('file')+' '+d.klien+' '+d.tarikh).replace(/[^\w\- ]+/g,'').replace(/\s+/g,' ').trim()+'.pdf';
   const file=new File([blob],name,{type:'application/pdf'});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){saveRec();navigator.share({files:[file],title:name}).then(()=>done('PDF dihantar & disimpan.')).catch(()=>toast('Tak dihantar. Data masih dalam borang.'))}
-  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000);done('PDF dimuat turun.')}
+  if(navigator.canShare&&navigator.canShare({files:[file]})){saveRec();navigator.share({files:[file],title:name}).then(()=>done(t('pdfSent'))).catch(()=>toast(t('pdfNotSent')))}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000);done(t('pdfDl'))}
 };
-$('reset').onclick=()=>{if($('reset').dataset.c){delete $('reset').dataset.c;$('reset').textContent='Kosongkan borang';blank();toast('Borang baru.')}else{$('reset').dataset.c=1;$('reset').textContent='Tekan sekali lagi untuk kosongkan';setTimeout(()=>{delete $('reset').dataset.c;$('reset').textContent='Kosongkan borang'},3000)}};
+$('reset').onclick=()=>{if($('reset').dataset.c){delete $('reset').dataset.c;$('reset').textContent=t('reset');blank();toast(t('newForm'))}else{$('reset').dataset.c=1;$('reset').textContent=t('resetC');setTimeout(()=>{delete $('reset').dataset.c;$('reset').textContent=t('reset')},3000)}};
 
 /* history */
 function renderHist(){
   $('hc').textContent=hist.length;const q=$('q').value.toLowerCase();
   const L=hist.filter(h=>[h.klien,h.projek,h.lokasi].join(' ').toLowerCase().includes(q));
-  $('hl').innerHTML=L.length?L.map(h=>`<li><div><b>${esc(h.klien||'-')}</b><span>${esc([h.projek,h.lokasi].filter(Boolean).join(' · '))}<br>${esc(fmtD(h.tarikh))} · ${esc(h.status||'')}</span></div><button data-o="${h.id}">Buka</button><button data-d="${h.id}" aria-label="Padam">×</button></li>`).join(''):'<li class="empty" style="display:block;border:0;background:none">Belum ada rekod.</li>';
+  $('hl').innerHTML=L.length?L.map(h=>`<li><div><b>${esc(h.klien||'-')}</b><span>${esc([h.projek,h.lokasi].filter(Boolean).join(' · '))}<br>${esc(fmtD(h.tarikh))} · ${esc(opt(h.status||''))}</span></div><button data-o="${h.id}">${esc(t('open'))}</button><button data-d="${h.id}" aria-label="${esc(t('del'))}">×</button></li>`).join(''):`<li class="empty" style="display:block;border:0;background:none">${esc(t('empty'))}</li>`;
 }
 $('q').oninput=renderHist;
 $('hl').addEventListener('click',e=>{const o=e.target.dataset.o,dd=e.target.dataset.d;
   if(o){const h=hist.find(x=>x.id==o);if(h){load(h);show('New')}}
-  if(dd){if(e.target.dataset.c){hist=hist.filter(x=>x.id!=dd);if(curId==dd)curId=0;saveHist();renderHist()}else{e.target.dataset.c=1;e.target.textContent='Padam?'}}});
+  if(dd){if(e.target.dataset.c){hist=hist.filter(x=>x.id!=dd);if(curId==dd)curId=0;saveHist();renderHist()}else{e.target.dataset.c=1;e.target.textContent=t('delQ')}}});
 
 /* settings */
 S.forEach(k=>{$(k).value=set[k]||'';$(k).addEventListener('input',()=>{set[k]=$(k).value;store.set('sv_set',set);update()})});
 
+/* bahasa */
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;store.set('sv_lang',lang);applyLang();renderAreas();renderHist();update()});
+applyLang();
 /* tabs */
 function show(v){['New','Hist','Set'].forEach(x=>{$('v'+x).hidden=x!==v;$('t'+x).setAttribute('aria-pressed',x===v)});scrollTo(0,0)}
 $('tNew').onclick=()=>show('New');$('tHist').onclick=()=>{renderHist();show('Hist')};$('tSet').onclick=()=>show('Set');
