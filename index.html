@@ -60,6 +60,7 @@ label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
 label .o{font-weight:400;color:var(--mute)}
 input,select,textarea{width:100%;min-height:44px;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 textarea{min-height:88px;resize:vertical}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;text-align:left}
 .hint{font-size:13px;color:var(--mute);margin:4px 0 0}
 .bad{color:var(--warn)}
 .lnk{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr) 44px;gap:8px;margin-top:8px}
@@ -90,8 +91,8 @@ textarea{min-height:88px;resize:vertical}
     <h2>Dapatan</h2>
     <div class="row">
       <div><label for="status">Status keseluruhan</label>
-        <select id="status"><option>Baik / ikut jadual</option><option>Perlu perhatian</option><option>Lewat dari jadual</option><option>Selesai</option></select></div>
-      <div><label for="maju">Kemajuan kerja <span class="o">(%)</span></label><input id="maju" type="number" min="0" max="100" inputmode="numeric"></div>
+        <select id="status"><option value="">— Tak perlu —</option><optgroup label="Sebelum kerja"><option>Lawatan pertama / survey</option><option>Menunggu sebut harga</option><option>Sebut harga dihantar</option><option>Menunggu kelulusan klien</option></optgroup><optgroup label="Semasa kerja"><option>Kerja sedang berjalan</option><option>Baik / ikut jadual</option><option>Perlu perhatian</option><option>Lewat dari jadual</option></optgroup><optgroup label="Selepas kerja"><option>Selesai</option><option>Serahan / handover</option></optgroup></select></div>
+      <div><label for="maju">Kemajuan kerja <span class="o">(%, kosongkan jika belum mula)</span></label><input id="maju" type="number" min="0" max="100" inputmode="numeric"></div>
     </div>
     <label for="peme">Pemerhatian</label><textarea id="peme" placeholder="Satu perkara satu baris"></textarea>
     <label for="isu">Isu ditemui</label><textarea id="isu" placeholder="Satu isu satu baris"></textarea>
@@ -270,7 +271,7 @@ function build(d){
   if(d.lokasi)m+=`Lokasi: ${d.lokasi}\n`;
   m+=`Tarikh: ${fmtD(d.tarikh)||'-'}${d.masa?', '+d.masa:''}\n`;
   m+=`Tujuan: ${d.tujuan}\n`;
-  m+=`Status: ${d.status}${d.maju!==''?` (${d.maju}% siap)`:''}\n`;
+  if(d.status||d.maju!=='')m+=`Status: ${d.status||'-'}${d.maju!==''?` (${d.maju}% siap)`:''}\n`;
   m+=block('Pemerhatian',d.peme)+block('Isu ditemui',d.isu)+block('Tindakan / cadangan',d.cad)+block('Langkah seterusnya',d.next);
   Object.entries(d.cf||{}).forEach(([k,v])=>m+=block(k,v));
   const A=(d.areas||[]).filter(a=>a.photos.some(p=>p.desc.trim())||a.name.trim());
@@ -293,7 +294,7 @@ function update(){
   clearTimeout(update.t);update.t=setTimeout(()=>idb.set('draft',Object.assign(getData(),{id:curId})),600);
 }
 function load(d){F.forEach(k=>$(k).value=d[k]??'');renderCf(d.cf);curId=d.id||0;areas=JSON.parse(JSON.stringify(d.areas||[]));renderAreas();$('links').innerHTML='';(d.links&&d.links.length?d.links:[{l:'Video site',u:''}]).forEach(x=>addLink(x.l,x.u));update()}
-function blank(){load({tarikh:today(),masa:now(),tujuan:'Pemeriksaan tapak',status:'Baik / ikut jadual'})}
+function blank(){load({tarikh:today(),masa:now(),tujuan:'Pemeriksaan tapak',status:''})}
 
 $('f').addEventListener('input',update);$('f').addEventListener('change',update);
 $('f').addEventListener('submit',e=>e.preventDefault());
@@ -317,7 +318,7 @@ function makePdf(d){
   const sec=t=>{need(16);doc.setFillColor(...OR);doc.rect(M,y-4.2,1.4,5.6,'F');doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(...INK);doc.text(t,M+4,y);y+=6.5;doc.setFontSize(10);doc.setFont('helvetica','normal')};
   const para=t=>{const ls=lines(t);ls.forEach((s,i)=>{const L=doc.splitTextToSize((ls.length>1?(i+1)+'. ':'')+s,CW-4);need(L.length*5);doc.text(L,M+4,y);y+=L.length*5});y+=4};
   head();doc.setFontSize(10);
-  [['Klien',d.klien],['Projek',d.projek],['Lokasi',d.lokasi],['Tarikh',fmtD(d.tarikh)+(d.masa?', '+d.masa:'')],['Tujuan',d.tujuan],['Status',d.status+(d.maju!==''?' ('+d.maju+'% siap)':'')]].filter(r=>String(r[1]||'').trim()).forEach(([k,v])=>{
+  [['Klien',d.klien],['Projek',d.projek],['Lokasi',d.lokasi],['Tarikh',fmtD(d.tarikh)+(d.masa?', '+d.masa:'')],['Tujuan',d.tujuan],['Status',(d.status||'')+(d.maju!==''?' ('+d.maju+'% siap)':'')]].filter(r=>String(r[1]||'').trim()).forEach(([k,v])=>{
     const L=doc.splitTextToSize(String(v),CW-30);need(L.length*5+1.5);doc.setTextColor(...MU);doc.setFont('helvetica','normal');doc.text(k,M,y);doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.text(L,M+30,y);y+=L.length*5+1.5});
   doc.setDrawColor(220,218,212);doc.line(M,y,W-M,y);y+=8;doc.setFont('helvetica','normal');
   [['Pemerhatian',d.peme],['Isu ditemui',d.isu],['Tindakan / cadangan',d.cad],['Langkah seterusnya',d.next],...Object.entries(d.cf||{})].forEach(([t,v])=>{if(lines(v).length){sec(t);para(v)}});
