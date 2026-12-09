@@ -358,7 +358,7 @@ function makePdf(d){
   (d.areas||[]).filter(a=>a.photos.length||a.name.trim()).forEach(a=>{
     sec(a.name.trim()||'Ruang');cur=a.name.trim()||'Ruang';
     a.photos.forEach((p,j)=>{
-      const bw=80,bh=64,r=Math.min(bw/(p.w||4),bh/(p.h||3)),iw=(p.w||4)*r,ih=(p.h||3)*r;
+      const bw=80,room=H-16-y-6,bh=room<64&&room>=44?room:64,r=Math.min(bw/(p.w||4),bh/(p.h||3)),iw=(p.w||4)*r,ih=(p.h||3)*r;
       const tx=M+4+bw+6,tw=CW-4-bw-6;const L=doc.splitTextToSize(p.desc.trim()||'-',tw);
       const h=Math.max(ih,7+L.length*5);need(h+6);
       doc.setFillColor(244,243,240);doc.rect(M+4,y,bw,ih,'F');doc.addImage(p.img,'JPEG',M+4+(bw-iw)/2,y,iw,ih,undefined,'FAST');
