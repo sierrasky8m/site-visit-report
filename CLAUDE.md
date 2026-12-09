@@ -36,7 +36,10 @@ CLAUDE.md
 - Setiap kali update fail, naikkan `VERSION` dalam `sw.js` DAN label 'Versi N' dalam header index.html.
 
 ## Sambungan Google Drive
-- App panggil Web app Apps Script (`drive-script.gs`) dengan `GET ?name=<nama folder>`; skrip buat/guna semula folder di bawah "Laporan Site Visit", set Anyone with link (view), pulang `{ok,url,id,name}`. `?name=` kosong = ping.
+- App panggil Web app Apps Script (`drive-script.gs`, v2):
+  - `GET ?name=<folder>` → buat/guna folder klien di bawah "Laporan Site Visit", Anyone with link (view), pulang `{ok,url,id,name}`. `?name=` kosong = ping.
+  - `POST {folder,filename,b64}` (text/plain) → simpan PDF dalam folder klien (ganti fail sama nama), pulang `{ok,url,folderUrl}`.
+- Butang PDF: jika ada No. WhatsApp klien + sambungan Drive → upload PDF, kemudian helaian (sheet) dengan butang terus ke wa.me/<nombor> berserta mesej + link PDF. Jika tiada / gagal → Web Share fail PDF (pilih kontak sendiri).
 - URL Web app disimpan dalam Tetapan (`sv_set.sDrive`), BUKAN dalam repo (repo public; URL = rahsia).
 - Akaun Drive: faizalgv22. Deploy: Execute as Me, Who has access: Anyone. Kemas kini skrip → Deploy > Manage deployments > Edit > New version (URL kekal).
 - Nama folder: `Klien - Projek/Lokasi (YYYY-MM-DD)`.
@@ -48,6 +51,7 @@ Telefon: buka URL di Chrome → menu ⋮ → Install app / Add to Home screen. i
 
 ## Rekod tugasan
 - 2026-12-09: Versi pertama. Fail: index.html, manifest.webmanifest, sw.js, icons/*, CLAUDE.md. Belum: susun borang ikut format sebenar Faizal.
+- 2026-12-09: PDF terus ke nombor WhatsApp klien: upload PDF ke folder Drive klien (doPost skrip v2), wa.me dengan link PDF; fallback kongsi fail (Versi 12, sw sv-v12). Faizal perlu kemas kini skrip Drive ke v2 (Manage deployments > New version).
 - 2026-12-09: Label 'Versi N' di header (selaraskan dengan VERSION sw.js setiap update) (sw sv-v11).
 - 2026-12-09: Toast jadi notis terapung (nampak di semua tab); butang uji tunjuk 'Sedang uji…' (sw sv-v10).
 - 2026-12-09: Butang buat folder Google Drive per klien (Apps Script, link auto masuk) + Tetapan sDrive + Uji sambungan (sw sv-v9). Skrip dah dipasang & deploy oleh Faizal (2026-12-09).
