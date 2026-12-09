@@ -51,6 +51,7 @@ Telefon: buka URL di Chrome → menu ⋮ → Install app / Add to Home screen. i
 
 ## Rekod tugasan
 - 2026-12-09: Versi pertama. Fail: index.html, manifest.webmanifest, sw.js, icons/*, CLAUDE.md. Belum: susun borang ikut format sebenar Faizal.
+- 2026-12-09: Buang input link manual & butang Tambah link; link hanya dari butang Buat folder Drive (#links tersembunyi, data `links` kekal) (Versi 17, sw sv-v17).
 - 2026-12-09: Buang butang Salin teks (Versi 16, sw sv-v16).
 - 2026-12-09: Mesej WhatsApp: senarai nama ruang sahaja (Ruang terlibat), butiran kekal dalam PDF (Versi 15, sw sv-v15).
 - 2026-12-09: Dwibahasa BM/EN (suis kanan atas), laporan/PDF/mic ikut bahasa; ayat BM guna 'anda' (Versi 14, sw sv-v14).

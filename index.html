@@ -45,7 +45,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <header class="top">
   <div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="ms" aria-pressed="true">BM</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
   <h1 data-i="appTitle">Laporan Site Visit</h1>
-  <p><span data-i="appSub">Isi selepas lawatan tapak, lampirkan link Google Drive dan hantar terus kepada klien.</span> <span style="opacity:.6;font-size:13px">· <span data-i="ver">Versi</span> 16</span></p>
+  <p><span data-i="appSub">Isi selepas lawatan tapak, lampirkan link Google Drive dan hantar terus kepada klien.</span> <span style="opacity:.6;font-size:13px">· <span data-i="ver">Versi</span> 17</span></p>
   <div class="tabs" role="tablist">
     <button id="tNew" aria-pressed="true" data-i="tNew">Laporan baru</button>
     <button id="tHist" aria-pressed="false"><span data-i="tHist">Rekod</span> (<span id="hc">0</span>)</button>
@@ -136,11 +136,10 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
   </div>
 
   <div class="sec">
-    <h2 data-i="hLinks">Link video &amp; gambar</h2>
-    <div id="links"></div>
+    <h2 data-i="hLinks">Folder video &amp; gambar</h2>
+    <div id="links" hidden></div>
     <button type="button" class="drv" id="drv" data-i="drv">Buat folder Google Drive untuk klien ini</button>
     <a class="drvOpen" id="drvOpen" href="#" target="_blank" rel="noopener" hidden data-i="drvOpen">Buka folder untuk upload video &amp; gambar</a>
-    <button type="button" class="add" id="addL" data-i="addL">+ Tambah link</button>
     <p class="hint" data-i="linksHint">Folder dibuat dalam Drive anda (folder "Laporan Site Visit") dan link terus dimasukkan ke dalam laporan. Klien boleh buka tanpa minta akses.</p>
     <style>
     .drv{width:100%;margin-top:12px;min-height:48px;border-radius:8px;border:0;background:#1a73e8;color:#fff;font-weight:600;cursor:pointer;font-size:16px}
@@ -243,7 +242,7 @@ hAreas:'Ruang & gambar',areasHint:'Satu ruang boleh ada banyak gambar. Tulis pen
 areaPh:'Nama ruang (cth: Ruang tamu)',areaAria:'Nama ruang',delRoom:'Buang ruang',photo:'Gambar',descPh:'Penerangan gambar {n}, cth: buat langsir masuk siling',up:'↑ Naik',remove:'Buang',addP:'+ Tambah gambar',addPmany:' (boleh pilih banyak)',
 processing:'Memproses {n} gambar…',imgFail:'Satu gambar gagal dibaca.',added:'{n} gambar ditambah.',confirmRoom:'Tekan sekali lagi untuk buang ruang ini.',
 presets:['Ruang tamu','Ruang makan','Dapur','Bilik tidur utama','Bilik tidur 2','Bilik tidur 3','Bilik air','Tangga','Porch','Luar rumah','Bumbung'],
-hLinks:'Link video & gambar',drv:'Buat folder Google Drive untuk klien ini',drvOpen:'Buka folder untuk upload video & gambar',addL:'+ Tambah link',
+hLinks:'Folder video & gambar',drv:'Buat folder Google Drive untuk klien ini',drvOpen:'Buka folder untuk upload video & gambar',addL:'+ Tambah link',
 linksHint:'Folder dibuat dalam Drive anda (folder "Laporan Site Visit") dan link terus dimasukkan ke dalam laporan. Klien boleh buka tanpa minta akses.',
 linkPh:'Label (cth: Video tapak)',delLink:'Buang link',defLink:'Video tapak',folderLbl:'Folder gambar & video',notDrive:'Bukan link Google Drive',
 hMsg:'Mesej kepada klien',chars:'aksara',pdf:'Hantar laporan PDF bergambar',waC:'Hantar ke WhatsApp klien',waP:'Hantar ke WhatsApp (pilih kontak)',copy:'Salin teks',save:'Simpan rekod',reset:'Kosongkan borang',resetC:'Tekan sekali lagi untuk kosongkan',
@@ -271,7 +270,7 @@ hAreas:'Rooms & photos',areasHint:'Each room can have many photos. Write a descr
 areaPh:'Room name (e.g. Living room)',areaAria:'Room name',delRoom:'Remove room',photo:'Photo',descPh:'Photo {n} description, e.g. recessed curtain track in ceiling',up:'↑ Up',remove:'Remove',addP:'+ Add photos',addPmany:' (select several)',
 processing:'Processing {n} photos…',imgFail:'One photo could not be read.',added:'{n} photos added.',confirmRoom:'Tap again to remove this room.',
 presets:['Living room','Dining room','Kitchen','Master bedroom','Bedroom 2','Bedroom 3','Bathroom','Staircase','Porch','Exterior','Roof'],
-hLinks:'Video & photo links',drv:'Create Google Drive folder for this client',drvOpen:'Open folder to upload videos & photos',addL:'+ Add link',
+hLinks:'Video & photo folder',drv:'Create Google Drive folder for this client',drvOpen:'Open folder to upload videos & photos',addL:'+ Add link',
 linksHint:'The folder is created in your Drive ("Laporan Site Visit") and the link is added to the report. The client can open it without requesting access.',
 linkPh:'Label (e.g. Site video)',delLink:'Remove link',defLink:'Site video',folderLbl:'Photo & video folder',notDrive:'Not a Google Drive link',
 hMsg:'Message to client',chars:'characters',pdf:'Send PDF report with photos',waC:'Send to client WhatsApp',waP:'Send via WhatsApp (choose contact)',copy:'Copy text',save:'Save record',reset:'Clear form',resetC:'Tap again to clear',
@@ -322,7 +321,6 @@ const getCf=()=>{const o={};cfLabels.forEach((l,i)=>{const el=$('cf'+i);if(el)o[
 
 /* links */
 function addLink(lbl,url){$('links').insertAdjacentHTML('beforeend',`<div class="lnk"><input class="ll" placeholder="${esc(t('linkPh'))}" value="${esc(lbl||'')}"><input class="lu" type="url" inputmode="url" placeholder="https://drive.google.com/..." value="${esc(url||'')}"><button type="button" class="x" aria-label="${esc(t('delLink'))}">×</button></div>`)}
-$('addL').onclick=()=>{addLink('','');update()};
 $('links').addEventListener('click',e=>{if(e.target.classList.contains('x')){e.target.parentElement.remove();if(!$('links').children.length)addLink(t('defLink'),'');update()}});
 /* Google Drive: buat folder klien melalui Apps Script milik pengguna */
 async function drvCall(name){const u=(set.sDrive||'').trim();if(!/^https:\/\/script\.google\.com\/.+\/exec/.test(u))throw new Error('setup');
