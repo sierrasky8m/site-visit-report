@@ -40,7 +40,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 <header class="top">
   <h1>Laporan Site Visit</h1>
-  <p>Isi lepas balik site, tampal link Google Drive, hantar terus ke klien. <span style="opacity:.6;font-size:13px">· Versi 12</span></p>
+  <p>Isi lepas balik site, tampal link Google Drive, hantar terus ke klien. <span style="opacity:.6;font-size:13px">· Versi 13</span></p>
   <div class="tabs" role="tablist">
     <button id="tNew" aria-pressed="true">Laporan baru</button>
     <button id="tHist" aria-pressed="false">Rekod (<span id="hc">0</span>)</button>
@@ -205,17 +205,6 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
   </div>
 </section>
 
-<style>
-.sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
-.sh{background:var(--card);width:min(100%,520px);border-radius:16px 16px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));display:grid;gap:10px;border-top:6px solid var(--acc)}
-.sh b{font:700 24px "Barlow Condensed",Inter,sans-serif}.sh p{margin:0;color:var(--mute);font-size:15px}
-.sh a,.sh button{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid var(--line);background:transparent;cursor:pointer}
-.sh .shwa{background:var(--wa);border-color:var(--wa);color:#fff;font-size:18px}
-</style>
-<div class="sheet" id="sheet" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="shT"><b id="shT"></b><p id="shP"></p>
-<a class="shwa" id="shWa" href="#" target="_blank" rel="noopener">Hantar ke WhatsApp klien</a>
-<button type="button" id="shShare">Kongsi fail PDF (pilih kontak sendiri)</button>
-<button type="button" id="shX">Tutup</button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <script>
@@ -257,11 +246,10 @@ $('links').addEventListener('click',e=>{if(e.target.classList.contains('x')){e.t
 /* Google Drive: buat folder klien melalui Apps Script milik pengguna */
 async function drvCall(name){const u=(set.sDrive||'').trim();if(!/^https:\/\/script\.google\.com\/.+\/exec/.test(u))throw new Error('setup');
   const res=await fetch(u+'?name='+encodeURIComponent(name),{redirect:'follow'});const j=await res.json();if(!j.ok)throw new Error(j.error||'gagal');return j}
-const folderName=()=>[$('klien').value.trim(),$('projek').value.trim()||$('lokasi').value.trim()].filter(Boolean).join(' - ')+' ('+($('tarikh').value||today())+')';
 function showDrvOpen(){const r=getLinks().find(x=>/drive\.google\.com\/drive\/folders\//.test(x.u));$('drvOpen').hidden=!r;if(r)$('drvOpen').href=r.u}
 $('drv').onclick=async()=>{const k=$('klien').value.trim();if(!k){toast('Isi nama klien dulu.');$('klien').focus();return}
   if(!(set.sDrive||'').trim()){toast('Sambungan Drive belum disediakan. Isi dalam Tetapan.');show('Set');$('sDrive').focus();return}
-  const name=folderName();
+  const name=[k,$('projek').value.trim()||$('lokasi').value.trim()].filter(Boolean).join(' - ')+' ('+($('tarikh').value||today())+')';
   const b=$('drv');b.disabled=true;b.textContent='Sedang buat folder…';
   try{const j=await drvCall(name);const rows=[...$('links').children];let row=rows.find(r=>!r.querySelector('.lu').value.trim());
     if(!row){addLink('','');row=$('links').lastElementChild}
@@ -409,31 +397,14 @@ function makePdf(d){
   const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...MU);doc.text('Muka '+i+' / '+n,W-M,H-8,{align:'right'});if(set.sTel)doc.text((set.sNama?set.sNama+' · ':'')+set.sTel,M,H-8)}
   return doc.output('blob');
 }
-/* PDF: jika ada no. klien + sambungan Drive -> upload PDF ke folder klien, terus ke WhatsApp nombor klien */
-let lastPdf=null;
-const pdfName=d=>('Laporan '+d.klien+' '+d.tarikh).replace(/[^\w\- ]+/g,'').replace(/\s+/g,' ').trim()+'.pdf';
-function sharePdf(){if(!lastPdf)return;const file=new File([lastPdf.blob],lastPdf.name,{type:'application/pdf'});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){saveRec();navigator.share({files:[file],title:lastPdf.name}).then(()=>{closeSheet();done('PDF dihantar & disimpan.')}).catch(()=>toast('Tak dihantar. Data masih dalam borang.'))}
-  else{const a=document.createElement('a');a.href=URL.createObjectURL(lastPdf.blob);a.download=lastPdf.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000);closeSheet();done('PDF dimuat turun.')}}
-async function b64(blob){const u=new Uint8Array(await blob.arrayBuffer());let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
-function openSheet(t,p,wa){$('toast').textContent='';$('shT').textContent=t;$('shP').textContent=p;$('shWa').hidden=!wa;if(wa)$('shWa').href=wa;$('sheet').hidden=false}
-function closeSheet(){$('sheet').hidden=true}
-$('shX').onclick=closeSheet;$('shShare').onclick=sharePdf;
-$('shWa').addEventListener('click',()=>{closeSheet();done('PDF dihantar ke WhatsApp klien.')});
-$('pdf').onclick=async()=>{const d=getData();
+$('pdf').onclick=()=>{const d=getData();
   if(!d.klien.trim()){toast('Isi nama klien dulu.');$('klien').focus();return}
   if(!window.jspdf){toast('Modul PDF belum dimuat. Buka app sekali dengan internet.');return}
   let blob;try{blob=makePdf(d)}catch(e){toast('Gagal buat PDF: '+e.message);return}
-  lastPdf={blob,name:pdfName(d)};
-  const url=(set.sDrive||'').trim();
-  if(!d.tel.trim()||!url){sharePdf();return}
-  const b=$('pdf');b.disabled=true;b.textContent='Sedang upload PDF ke Drive…';
-  try{const res=await fetch(url,{method:'POST',body:JSON.stringify({folder:folderName(),filename:lastPdf.name,b64:await b64(blob)})});const j=await res.json();if(!j.ok)throw new Error(j.error||'gagal');
-    if(!getLinks().some(x=>x.u===j.folderUrl)){let row=[...$('links').children].find(r=>!r.querySelector('.lu').value.trim());if(!row){addLink('','');row=$('links').lastElementChild}row.querySelector('.ll').value='Folder gambar & video';row.querySelector('.lu').value=j.folderUrl;update()}
-    const msg=build(getData())+'\n\n*Laporan PDF (bergambar):*\n'+j.url;
-    saveRec();openSheet('PDF siap diupload','Tekan butang hijau untuk terus ke WhatsApp '+d.tel.trim()+'. Mesej + link PDF dah siap.','https://wa.me/'+waNum(d.tel)+'?text='+encodeURIComponent(msg))}
-  catch(e){openSheet('Upload ke Drive gagal','Kau masih boleh kongsi fail PDF terus dan pilih kontak sendiri. (Jika skrip Drive belum dikemas kini ke versi baru, kemas kini dulu.)',null)}
-  finally{b.disabled=false;b.textContent='Hantar laporan PDF bergambar'}
+  const name=('Laporan '+d.klien+' '+d.tarikh).replace(/[^\w\- ]+/g,'').replace(/\s+/g,' ').trim()+'.pdf';
+  const file=new File([blob],name,{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){saveRec();navigator.share({files:[file],title:name}).then(()=>done('PDF dihantar & disimpan.')).catch(()=>toast('Tak dihantar. Data masih dalam borang.'))}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000);done('PDF dimuat turun.')}
 };
 $('reset').onclick=()=>{if($('reset').dataset.c){delete $('reset').dataset.c;$('reset').textContent='Kosongkan borang';blank();toast('Borang baru.')}else{$('reset').dataset.c=1;$('reset').textContent='Tekan sekali lagi untuk kosongkan';setTimeout(()=>{delete $('reset').dataset.c;$('reset').textContent='Kosongkan borang'},3000)}};
 
