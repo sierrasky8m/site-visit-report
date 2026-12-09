@@ -41,4 +41,5 @@ Telefon: buka URL di Chrome → menu ⋮ → Install app / Add to Home screen. i
 
 ## Rekod tugasan
 - 2026-12-09: Versi pertama. Fail: index.html, manifest.webmanifest, sw.js, icons/*, CLAUDE.md. Belum: susun borang ikut format sebenar Faizal.
+- 2026-12-09: Susun atur gambar: gambar penuh lebar di atas, penerangan di bawah (sw sv-v3).
 - 2026-12-09: Tambah Ruang & gambar (banyak gambar setiap ruang, penerangan setiap gambar) + PDF bergambar (Web Share). Rekod/draf pindah ke IndexedDB (migrasi dari localStorage). Simpan rekod kini kemas kini rekod sama (`saveRec`, `curId`). Fail: index.html, sw.js (sv-v2), CLAUDE.md. Belum: susun borang ikut format sebenar Faizal.

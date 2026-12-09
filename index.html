@@ -106,16 +106,16 @@ textarea{min-height:88px;resize:vertical}
   .area{border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;padding:12px;margin-top:12px;background:var(--bg)}
   .ah{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px}
   .ah input{font-weight:600;background:var(--card)}
-  .pi{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+  .pi{display:grid;gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
   .pimg{position:relative}
-  .pimg img{width:110px;height:110px;object-fit:cover;border-radius:8px;display:block}
-  .pimg span{position:absolute;top:6px;left:6px;background:var(--acc);color:var(--accInk);font:700 13px Inter,sans-serif;border-radius:6px;padding:1px 7px}
+  .pimg img{width:100%;max-height:320px;object-fit:contain;background:var(--card);border-radius:8px;display:block}
+  .pimg span{position:absolute;top:8px;left:8px;background:var(--acc);color:var(--accInk);font:700 13px Inter,sans-serif;border-radius:6px;padding:1px 7px}
   .pd textarea{min-height:76px;background:var(--card)}
   .pb{display:flex;gap:8px;margin-top:6px}
   .pb button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:transparent;cursor:pointer;font-size:14px}
   .pb button:disabled{opacity:.35}
   .addp{display:flex;align-items:center;justify-content:center;margin:10px 0 0;min-height:48px;border:1px dashed var(--acc);border-radius:8px;color:var(--ink);font-weight:600;cursor:pointer;background:var(--card)}
-  @media(max-width:420px){.pi{grid-template-columns:88px minmax(0,1fr)}.pimg img{width:88px;height:88px}}
+  
   </style>
   <div class="sec">
     <h2>Ruang &amp; gambar</h2>
