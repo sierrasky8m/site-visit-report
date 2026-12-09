@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Laporan Site Visit</title>
+<meta name="theme-color" content="#1d1f22">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Site Visit">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kerja lapangan, terus, tegas. IDEA: papan klip laporan tapak (field slip).
+   PICTURE: borang itu sendiri + slip pratonton mesej. COLOUR: arang #1d1f22, putih, oren hi-vis #ff6a13.
+   TYPE: Barlow Condensed (papan tanda tapak) + Inter. LAYOUT: borang kiri, slip kanan; tindan di telefon. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3f0,#141517);--card:light-dark(#fff,#1f2124);--ink:light-dark(#1d1f22,#ecebe7);--mute:light-dark(#62656b,#a3a6ab);--line:light-dark(#dcdad4,#34373c);--acc:#ff6a13;--accInk:#1d1f22;--wa:#1f9d55;--warn:light-dark(#b4231a,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;letter-spacing:.01em;margin:0;line-height:1.05}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#1d1f22;color:#f4f3f0;padding:calc(18px + env(safe-area-inset-top)) max(5vw,16px,env(safe-area-inset-right)) 22px max(5vw,16px,env(safe-area-inset-left));border-bottom:6px solid var(--acc);background-image:repeating-linear-gradient(135deg,transparent 0 22px,rgba(255,106,19,.07) 22px 44px)}
+.top h1{font-size:clamp(32px,6vw,48px);text-wrap:balance}
+.top p{margin:4px 0 0;color:#c9c8c3;font-size:15px}
+.tabs{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #4a4d52;background:transparent;color:#f4f3f0;font-weight:600;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+</style>
+<header class="top">
+  <h1>Laporan Site Visit</h1>
+  <p>Isi lepas balik site, tampal link Google Drive, hantar terus ke klien.</p>
+  <div class="tabs" role="tablist">
+    <button id="tNew" aria-pressed="true">Laporan baru</button>
+    <button id="tHist" aria-pressed="false">Rekod (<span id="hc">0</span>)</button>
+    <button id="tSet" aria-pressed="false">Tetapan</button>
+  </div>
+</header>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,14px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.5vw,26px)}
+.sec{margin-top:22px}.sec:first-child{margin-top:0}
+.sec h2{font-size:22px;padding-bottom:6px;border-bottom:2px solid var(--line);margin-bottom:12px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+label .o{font-weight:400;color:var(--mute)}
+input,select,textarea{width:100%;min-height:44px;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+textarea{min-height:88px;resize:vertical}
+.hint{font-size:13px;color:var(--mute);margin:4px 0 0}
+.bad{color:var(--warn)}
+.lnk{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr) 44px;gap:8px;margin-top:8px}
+@media(max-width:520px){.lnk{grid-template-columns:minmax(0,1fr) 44px}.lnk .lu{grid-column:1/-1;grid-row:2}}
+.x{min-height:44px;border:1px solid var(--line);border-radius:8px;background:transparent;cursor:pointer;font-size:20px;line-height:1}
+.add{margin-top:10px;min-height:44px;padding:0 14px;border:1px dashed var(--mute);border-radius:8px;background:transparent;cursor:pointer;font-weight:600}
+.cf{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:end}
+</style>
+<main class="wrap" id="vNew">
+<form class="card" id="f" autocomplete="off">
+  <div class="sec">
+    <h2>Klien &amp; lokasi</h2>
+    <div class="row">
+      <div><label for="klien">Nama klien</label><input id="klien" required></div>
+      <div><label for="tel">No. WhatsApp klien <span class="o">(pilihan)</span></label><input id="tel" inputmode="tel" placeholder="012-345 6789"></div>
+    </div>
+    <label for="projek">Projek / tajuk kerja</label><input id="projek">
+    <label for="lokasi">Lokasi site</label><input id="lokasi">
+    <div class="row">
+      <div><label for="tarikh">Tarikh lawatan</label><input id="tarikh" type="date"></div>
+      <div><label for="masa">Masa</label><input id="masa" type="time"></div>
+    </div>
+    <label for="tujuan">Tujuan lawatan</label>
+    <select id="tujuan"><option>Pemeriksaan tapak</option><option>Semakan kemajuan kerja</option><option>Ukur / survey</option><option>Serahan kerja</option><option>Aduan / pembaikan</option><option>Lain-lain</option></select>
+  </div>
+
+  <div class="sec">
+    <h2>Dapatan</h2>
+    <div class="row">
+      <div><label for="status">Status keseluruhan</label>
+        <select id="status"><option>Baik / ikut jadual</option><option>Perlu perhatian</option><option>Lewat dari jadual</option><option>Selesai</option></select></div>
+      <div><label for="maju">Kemajuan kerja <span class="o">(%)</span></label><input id="maju" type="number" min="0" max="100" inputmode="numeric"></div>
+    </div>
+    <label for="peme">Pemerhatian</label><textarea id="peme" placeholder="Satu perkara satu baris"></textarea>
+    <label for="isu">Isu ditemui</label><textarea id="isu" placeholder="Satu isu satu baris"></textarea>
+    <label for="cad">Tindakan / cadangan</label><textarea id="cad"></textarea>
+    <label for="next">Langkah seterusnya</label><textarea id="next" style="min-height:60px"></textarea>
+    <div id="cfs"></div>
+    <button type="button" class="add" id="addCf">+ Tambah ruangan sendiri</button>
+    <p class="hint">Ruangan tambahan disimpan sebagai format kau untuk laporan akan datang.</p>
+  </div>
+
+  <div class="sec">
+    <h2>Link video &amp; gambar</h2>
+    <div id="links"></div>
+    <button type="button" class="add" id="addL">+ Tambah link</button>
+    <p class="hint">Pastikan link Google Drive di-set <b>"Anyone with the link"</b> supaya klien boleh buka.</p>
+  </div>
+</form>
+
+<style>
+.side{position:sticky;top:16px}
+@media(max-width:860px){.side{position:static}}
+.slip{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--acc);border-radius:12px;padding:18px;box-shadow:0 10px 30px -18px rgba(0,0,0,.45)}
+.slip h3{font-size:22px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.slip h3 small{font:500 13px Inter,sans-serif;color:var(--mute)}
+#out{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Inter,sans-serif;margin:12px 0 0;max-height:52vh;overflow:auto;background:var(--bg);border-radius:8px;padding:12px}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.acts a,.acts button{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:8px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:transparent;text-align:center;padding:0 10px}
+.acts .wa{grid-column:1/-1;background:var(--wa);border-color:var(--wa);color:#fff;font-size:17px}
+.acts .pr{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.toast{margin-top:10px;font-size:14px;min-height:1.4em;color:var(--mute)}
+</style>
+<aside class="side">
+  <div class="slip">
+    <h3>Mesej ke klien <small id="cc"></small></h3>
+    <pre id="out"></pre>
+    <div class="acts">
+      <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Hantar ke WhatsApp</a>
+      <button type="button" id="copy">Salin teks</button>
+      <button type="button" class="pr" id="save">Simpan rekod</button>
+      <button type="button" id="reset" style="grid-column:1/-1">Kosongkan borang</button>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+</aside>
+</main>
+
+<style>
+.pane{max-width:900px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,14px)}
+.hl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hl li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;padding:12px}
+.hl b{display:block}.hl span{font-size:14px;color:var(--mute)}
+.hl button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:600}
+.empty{color:var(--mute);padding:30px 0;text-align:center}
+[hidden]{display:none!important}
+</style>
+<section class="pane" id="vHist" hidden>
+  <h2 style="font-size:30px;margin-bottom:14px">Rekod laporan</h2>
+  <input id="q" placeholder="Cari klien / projek / lokasi" style="margin-bottom:14px">
+  <ul class="hl" id="hl"></ul>
+  <p class="hint">Rekod disimpan dalam browser ni sahaja.</p>
+</section>
+
+<section class="pane" id="vSet" hidden>
+  <div class="card">
+    <h2 style="font-size:26px">Tetapan pengirim</h2>
+    <label for="sNama">Nama kau</label><input id="sNama">
+    <label for="sSyk">Nama syarikat</label><input id="sSyk">
+    <label for="sTel">No. telefon</label><input id="sTel" inputmode="tel">
+    <label for="sPem">Ucapan pembuka</label><input id="sPem">
+    <label for="sPen">Ucapan penutup</label><input id="sPen">
+    <p class="hint">Disimpan automatik dan masuk dalam setiap mesej.</p>
+  </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const F=['klien','tel','projek','lokasi','tarikh','masa','tujuan','status','maju','peme','isu','cad','next'];
+const S=['sNama','sSyk','sTel','sPem','sPen'];
+const defSet={sNama:'',sSyk:'',sTel:'',sPem:'Assalamualaikum / Salam sejahtera. Berikut laporan lawatan tapak untuk rujukan tuan/puan.',sPen:'Sebarang pertanyaan, boleh hubungi saya. Terima kasih.'};
+let set=Object.assign({},defSet,store.get('sv_set',{}));
+let cfLabels=store.get('sv_cf',[]);
+let hist=store.get('sv_hist',[]);
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const now=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtD=s=>{if(!s)return'';const[y,m,d]=s.split('-');const b=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogos','Sep','Okt','Nov','Dis'];return +d+' '+b[+m-1]+' '+y};
+const toast=t=>{$('toast').textContent=t;clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').textContent='',3000)};
+
+/* custom fields */
+function renderCf(vals){
+  $('cfs').innerHTML=cfLabels.map((l,i)=>`<div class="cf"><div><label for="cf${i}">${esc(l)}</label><textarea id="cf${i}" style="min-height:60px">${esc((vals||{})[l]||'')}</textarea></div><button type="button" class="x" data-rc="${i}" aria-label="Buang ruangan ${esc(l)}">×</button></div>`).join('');
+}
+$('addCf').onclick=()=>{$('cfs').insertAdjacentHTML('beforeend',`<div class="cf" id="cfNew"><div><label for="cfName">Nama ruangan baru</label><input id="cfName" placeholder="cth: Keadaan cuaca"></div><button type="button" class="x" id="cfOk" aria-label="Tambah">✓</button></div>`);$('addCf').hidden=true;$('cfName').focus();
+  const ok=()=>{const v=$('cfName').value.trim();const cur=getCf();if(v&&!cfLabels.includes(v)){cfLabels.push(v);store.set('sv_cf',cfLabels)}renderCf(cur);$('addCf').hidden=false;update()};
+  $('cfOk').onclick=ok;$('cfName').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok()}}};
+$('cfs').addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;const cur=getCf();cfLabels.splice(+b.dataset.rc,1);store.set('sv_cf',cfLabels);renderCf(cur);update()});
+const getCf=()=>{const o={};cfLabels.forEach((l,i)=>{const el=$('cf'+i);if(el)o[l]=el.value});return o};
+
+/* links */
+function addLink(lbl,url){$('links').insertAdjacentHTML('beforeend',`<div class="lnk"><input class="ll" placeholder="Label (cth: Video site)" value="${esc(lbl||'')}"><input class="lu" type="url" inputmode="url" placeholder="https://drive.google.com/..." value="${esc(url||'')}"><button type="button" class="x" aria-label="Buang link">×</button></div>`)}
+$('addL').onclick=()=>{addLink('','');update()};
+$('links').addEventListener('click',e=>{if(e.target.classList.contains('x')){e.target.parentElement.remove();if(!$('links').children.length)addLink('Video site','');update()}});
+const getLinks=()=>[...$('links').children].map(r=>({l:r.querySelector('.ll').value.trim(),u:r.querySelector('.lu').value.trim()}));
+
+/* build message */
+const lines=t=>t.split('\n').map(s=>s.trim()).filter(Boolean);
+const block=(title,t)=>{const L=lines(t);if(!L.length)return'';return `\n*${title}*\n`+(L.length>1?L.map((s,i)=>`${i+1}. ${s}`).join('\n'):L[0])+'\n'};
+function getData(){const d={};F.forEach(k=>d[k]=$(k).value);d.cf=getCf();d.links=getLinks();return d}
+function build(d){
+  let m='';
+  if(set.sPem)m+=set.sPem+'\n\n';
+  m+='*LAPORAN LAWATAN TAPAK*\n';
+  m+=`Klien: ${d.klien||'-'}\n`;
+  if(d.projek)m+=`Projek: ${d.projek}\n`;
+  if(d.lokasi)m+=`Lokasi: ${d.lokasi}\n`;
+  m+=`Tarikh: ${fmtD(d.tarikh)||'-'}${d.masa?', '+d.masa:''}\n`;
+  m+=`Tujuan: ${d.tujuan}\n`;
+  m+=`Status: ${d.status}${d.maju!==''?` (${d.maju}% siap)`:''}\n`;
+  m+=block('Pemerhatian',d.peme)+block('Isu ditemui',d.isu)+block('Tindakan / cadangan',d.cad)+block('Langkah seterusnya',d.next);
+  Object.entries(d.cf||{}).forEach(([k,v])=>m+=block(k,v));
+  const ls=(d.links||[]).filter(x=>x.u);
+  if(ls.length){m+='\n*Video & gambar*\n'+ls.map(x=>`▶ ${x.l||'Link'}: ${x.u}`).join('\n')+'\n'}
+  if(set.sPen)m+='\n'+set.sPen+'\n';
+  const sig=[set.sNama,set.sSyk,set.sTel].filter(Boolean);
+  if(sig.length)m+='\n'+sig.join('\n');
+  return m.replace(/\n{3,}/g,'\n\n').trim();
+}
+const waNum=t=>{let n=t.replace(/\D/g,'');if(n.startsWith('0'))n='6'+n;return n};
+function update(){
+  const d=getData();const msg=build(d);
+  $('out').textContent=msg;$('cc').textContent=msg.length+' aksara';
+  $('wa').href='https://wa.me/'+(d.tel?waNum(d.tel):'')+'?text='+encodeURIComponent(msg);
+  $('wa').textContent=d.tel?'Hantar ke WhatsApp klien':'Hantar ke WhatsApp (pilih kontak)';
+  [...$('links').children].forEach(r=>{const u=r.querySelector('.lu');const bad=u.value&&!/^https:\/\/(drive|docs)\.google\.com\//.test(u.value.trim());u.classList.toggle('bad',bad);u.title=bad?'Bukan link Google Drive':''});
+  store.set('sv_draft',d);
+}
+function load(d){F.forEach(k=>$(k).value=d[k]??'');renderCf(d.cf);$('links').innerHTML='';(d.links&&d.links.length?d.links:[{l:'Video site',u:''}]).forEach(x=>addLink(x.l,x.u));update()}
+function blank(){load({tarikh:today(),masa:now(),tujuan:'Pemeriksaan tapak',status:'Baik / ikut jadual'})}
+
+$('f').addEventListener('input',update);$('f').addEventListener('change',update);
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').textContent);toast('Teks disalin. Tampal dalam WhatsApp / email.')}catch(e){const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Teks dah dipilih — tekan Copy.')}};
+$('save').onclick=()=>{const d=getData();if(!d.klien.trim()){toast('Isi nama klien dulu.');$('klien').focus();return}d.id=Date.now();d.saved=new Date().toLocaleString('ms-MY');hist.unshift(d);store.set('sv_hist',hist);renderHist();toast('Laporan disimpan dalam Rekod.')};
+$('wa').addEventListener('click',()=>{const d=getData();if(d.klien.trim()&&!hist.some(h=>h.id===update.lastId)){d.id=update.lastId=Date.now();d.saved=new Date().toLocaleString('ms-MY');hist.unshift(d);store.set('sv_hist',hist);renderHist()}});
+$('reset').onclick=()=>{if($('reset').dataset.c){delete $('reset').dataset.c;$('reset').textContent='Kosongkan borang';update.lastId=0;blank();toast('Borang baru.')}else{$('reset').dataset.c=1;$('reset').textContent='Tekan sekali lagi untuk kosongkan';setTimeout(()=>{delete $('reset').dataset.c;$('reset').textContent='Kosongkan borang'},3000)}};
+
+/* history */
+function renderHist(){
+  $('hc').textContent=hist.length;const q=$('q').value.toLowerCase();
+  const L=hist.filter(h=>[h.klien,h.projek,h.lokasi].join(' ').toLowerCase().includes(q));
+  $('hl').innerHTML=L.length?L.map(h=>`<li><div><b>${esc(h.klien||'-')}</b><span>${esc([h.projek,h.lokasi].filter(Boolean).join(' · '))}<br>${esc(fmtD(h.tarikh))} · ${esc(h.status||'')}</span></div><button data-o="${h.id}">Buka</button><button data-d="${h.id}" aria-label="Padam">×</button></li>`).join(''):'<li class="empty" style="display:block;border:0;background:none">Belum ada rekod.</li>';
+}
+$('q').oninput=renderHist;
+$('hl').addEventListener('click',e=>{const o=e.target.dataset.o,dd=e.target.dataset.d;
+  if(o){const h=hist.find(x=>x.id==o);if(h){update.lastId=h.id;load(h);show('New')}}
+  if(dd){if(e.target.dataset.c){hist=hist.filter(x=>x.id!=dd);store.set('sv_hist',hist);renderHist()}else{e.target.dataset.c=1;e.target.textContent='Padam?'}}});
+
+/* settings */
+S.forEach(k=>{$(k).value=set[k]||'';$(k).addEventListener('input',()=>{set[k]=$(k).value;store.set('sv_set',set);update()})});
+
+/* tabs */
+function show(v){['New','Hist','Set'].forEach(x=>{$('v'+x).hidden=x!==v;$('t'+x).setAttribute('aria-pressed',x===v)});scrollTo(0,0)}
+$('tNew').onclick=()=>show('New');$('tHist').onclick=()=>{renderHist();show('Hist')};$('tSet').onclick=()=>show('Set');
+
+const dr=store.get('sv_draft',null);dr&&dr.klien!==undefined?load(dr):blank();
+renderHist();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
