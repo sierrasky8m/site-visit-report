@@ -45,10 +45,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 <header class="top">
   <div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="ms" aria-pressed="true">BM</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
   <h1 data-i="appTitle">Laporan Site Visit</h1>
-  <p><span data-i="appSub">Isi selepas lawatan tapak, lampirkan link Google Drive dan hantar terus kepada klien.</span> <span style="opacity:.6;font-size:13px">· <span data-i="ver">Versi</span> 18</span></p>
+  <p><span data-i="appSub">Isi selepas lawatan tapak, lampirkan link Google Drive dan hantar terus kepada klien.</span> <span style="opacity:.6;font-size:13px">· <span data-i="ver">Versi</span> 19</span></p>
   <div class="tabs" role="tablist">
     <button id="tNew" aria-pressed="true" data-i="tNew">Laporan baru</button>
-    <button id="tHist" aria-pressed="false"><span data-i="tHist">Rekod</span> (<span id="hc">0</span>)</button>
+    <button id="tHist" aria-pressed="false"><span data-i="tHist">Progress</span> (<span id="hc">0</span>)</button>
+    <button id="tDone" aria-pressed="false"><span data-i="tDone">Selesai</span> (<span id="dc">0</span>)</button>
     <button id="tSet" aria-pressed="false" data-i="tSet">Tetapan</button>
   </div>
 </header>
@@ -118,12 +119,18 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
   .pimg img{width:100%;max-height:320px;object-fit:contain;background:var(--card);border-radius:8px;display:block}
   .pimg span{position:absolute;top:8px;left:8px;background:var(--acc);color:var(--accInk);font:700 13px Inter,sans-serif;border-radius:6px;padding:1px 7px}
   .pd textarea{min-height:76px;background:var(--card)}
-  .pb{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .pb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+  .pb.p3{grid-template-columns:repeat(3,minmax(0,1fr))}
   .pb .mkb{border-color:#d93025}
-  .pb button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:transparent;cursor:pointer;font-size:14px}
+  .pb button{min-height:40px;padding:0 4px;border:1px solid var(--line);border-radius:8px;background:transparent;cursor:pointer;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;display:flex;align-items:center;justify-content:center}
   .pb button:disabled{opacity:.35}
-  .pb .mic{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600;border-color:var(--acc)}
-  .pb .mic svg{width:16px;height:16px}
+  .pb .mic{font-weight:600;border-color:var(--acc)}
+  .prog{margin:10px 0 0 10px;padding-left:12px;border-left:3px dashed var(--wa)}
+  .pq{margin-top:10px;display:grid;gap:6px}
+  .pq .tag{justify-self:start;background:var(--wa);color:#fff;font:600 13px Inter,sans-serif;border-radius:6px;padding:2px 8px}
+  .pq img{width:100%;max-height:260px;object-fit:contain;background:var(--card);border-radius:8px;display:block}
+  .pq textarea{min-height:64px;background:var(--card)}
+  .addq{display:flex;align-items:center;justify-content:center;margin-top:10px;min-height:44px;border:1px dashed var(--wa);border-radius:8px;color:var(--wa);font-weight:600;cursor:pointer;background:var(--card)}
   .pb .mic.on{background:#d93025;border-color:#d93025;color:#fff}
   .addp{display:flex;align-items:center;justify-content:center;margin:10px 0 0;min-height:48px;border:1px dashed var(--acc);border-radius:8px;color:var(--ink);font-weight:600;cursor:pointer;background:var(--card)}
   
@@ -182,17 +189,18 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 <style>
 .pane{max-width:900px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,14px)}
 .hl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.hl li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;padding:12px}
+.hl li{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;padding:12px}
 .hl b{display:block}.hl span{font-size:14px;color:var(--mute)}
+.hb{display:flex;gap:8px;flex-wrap:wrap}.hb .ok{background:var(--wa);border-color:var(--wa);color:#fff}.hl li.dn{border-left-color:var(--wa)}
 .hl button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:600}
 .empty{color:var(--mute);padding:30px 0;text-align:center}
 [hidden]{display:none!important}
 </style>
 <section class="pane" id="vHist" hidden>
-  <h2 style="font-size:30px;margin-bottom:14px" data-i="hHist">Rekod laporan</h2>
+  <h2 style="font-size:30px;margin-bottom:14px" id="hTitle">Kerja dalam progress</h2>
   <input id="q" data-ip="qPh" placeholder="Cari klien / projek / lokasi" style="margin-bottom:14px">
   <ul class="hl" id="hl"></ul>
-  <p class="hint" data-i="histHint">Rekod disimpan dalam peranti ini sahaja.</p>
+  <p class="hint" id="hHint"></p>
 </section>
 
 <section class="pane" id="vSet" hidden>
@@ -262,7 +270,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmtD=s=>{if(!s)return'';const[y,m,d]=s.split('-');return +d+' '+t('months')[+m-1]+' '+y};
 /* ===== Bahasa / Language (BM, EN) ===== */
 const I={ms:{
-appTitle:'Laporan Site Visit',appSub:'Isi selepas lawatan tapak, lampirkan link Google Drive dan hantar terus kepada klien.',ver:'Versi',tNew:'Laporan baru',tHist:'Rekod',tSet:'Tetapan',
+appTitle:'Laporan Site Visit',appSub:'Isi selepas lawatan tapak, lampirkan link Google Drive dan hantar terus kepada klien.',ver:'Versi',tNew:'Laporan baru',tHist:'Progress',tDone:'Selesai',tSet:'Tetapan',
 hClient:'Klien & lokasi',lKlien:'Nama klien',lTel:'No. WhatsApp klien <span class="o">(pilihan)</span>',lProjek:'Projek / tajuk kerja',lLokasi:'Lokasi tapak',lTarikh:'Tarikh lawatan',lMasa:'Masa',lTujuan:'Tujuan lawatan',
 hFind:'Dapatan',lStatus:'Status keseluruhan',lMaju:'Kemajuan kerja <span class="o">(%, kosongkan jika belum mula)</span>',stNone:'— Tak perlu —',gBefore:'Sebelum kerja',gDuring:'Semasa kerja',gAfter:'Selepas kerja',
 addCf:'+ Tambah ruangan sendiri',cfHint:'Ruangan tambahan disimpan sebagai format anda untuk laporan seterusnya.',newCf:'Nama ruangan baru',cfPh:'cth: Keadaan cuaca',add:'Tambah',delCf:'Buang ruangan',
@@ -274,7 +282,7 @@ hLinks:'Folder video & gambar',drv:'Buat folder Google Drive untuk klien ini',dr
 linksHint:'Folder dibuat dalam Drive anda (folder "Laporan Site Visit") dan link terus dimasukkan ke dalam laporan. Klien boleh buka tanpa minta akses.',
 linkPh:'Label (cth: Video tapak)',delLink:'Buang link',defLink:'Video tapak',folderLbl:'Folder gambar & video',notDrive:'Bukan link Google Drive',
 hMsg:'Mesej kepada klien',chars:'aksara',pdf:'Hantar laporan PDF bergambar',waC:'Hantar ke WhatsApp klien',waP:'Hantar ke WhatsApp (pilih kontak)',copy:'Salin teks',save:'Simpan rekod',reset:'Kosongkan borang',resetC:'Tekan sekali lagi untuk kosongkan',
-hHist:'Rekod laporan',qPh:'Cari klien / projek / lokasi',histHint:'Rekod disimpan dalam peranti ini sahaja.',open:'Buka',del:'Padam',delQ:'Padam?',empty:'Belum ada rekod.',
+hHist:'Kerja dalam progress',hDone:'Kerja selesai',qPh:'Cari klien / projek / lokasi',histHint:'Tekan Kemas kini untuk tambah gambar progress pada lawatan seterusnya. Tekan Selesai bila semua kerja siap. Rekod disimpan dalam peranti ini sahaja.',doneHint:'Kerja yang telah siap. Tekan Buka semula untuk pindahkan kembali ke Progress.',upd:'Kemas kini',markDone:'Selesai ✓',markDoneQ:'Sahkan selesai?',reopen:'Buka semula',doneToast:'Dipindahkan ke Selesai.',reopenToast:'Dipindahkan ke Progress.',emptyDone:'Belum ada kerja selesai.',doneOn:'Selesai',progCount:'{n} gambar progress',addProg:'+ Gambar progress (lawatan baru)',progN:'Progress {n}',progPh:'Keadaan terkini, cth: dinding dah pecah separuh',progAdded:'Gambar progress ditambah.',progMsg:'Kemas kini kemajuan: {n} gambar progress (lihat PDF)',open:'Buka',del:'Padam',delQ:'Padam?',empty:'Belum ada kerja dalam progress.',
 hSet:'Tetapan pengirim',lsNama:'Nama anda',lsSyk:'Nama syarikat',lsTel:'No. telefon',lsPem:'Ucapan pembuka',lsPen:'Ucapan penutup',lsDrive:'Link sambungan Google Drive <span class="o">(Web app URL dari Apps Script)</span>',drvTest:'Uji sambungan Drive',
 setHint:'Disimpan secara automatik dan dimasukkan dalam setiap mesej. Biarkan ucapan kosong untuk guna ucapan asal mengikut bahasa.',
 defPem:'Assalamualaikum / Salam sejahtera. Berikut laporan lawatan tapak untuk rujukan tuan/puan.',defPen:'Sebarang pertanyaan, sila hubungi saya. Terima kasih.',
@@ -282,7 +290,7 @@ needKlien:'Isi nama klien dahulu.',storFull:'Storan penuh — padam rekod lama.'
 drvNoSet:'Sambungan Drive belum disediakan. Isi dalam Tetapan.',drvMaking:'Sedang membuat folder…',drvOk:'Folder "{n}" siap dan link telah dimasukkan.',drvBadLink:'Link sambungan Drive dalam Tetapan tidak betul.',drvFail:'Gagal membuat folder. Semak internet / sambungan Drive.',
 testing:'Sedang menguji…',drvTestOk:'Sambungan Drive OK ✔',drvTestSetup:'Link mesti bermula https://script.google.com/… dan berakhir /exec',drvTestFail:'Tidak dapat sambung. Pastikan Deploy: Who has access = Anyone.',
 mic:'Cakap',micStop:'Berhenti',mark:'Conteng',mkTitle:'Conteng gambar',mkPen:'Pen',mkArrow:'Anak panah',mkBox:'Kotak',mkText:'Teks',mkTextPh:'Taip teks, kemudian tekan pada gambar',mkUndo:'Undo',mkClear:'Padam semua',mkCancel:'Batal',mkSave:'Simpan',mkSaved:'Contengan disimpan.',mkHint:'Lukis terus atas gambar dengan jari.',colRed:'Merah',colYel:'Kuning',colWhite:'Putih',colBlue:'Biru',colBlack:'Hitam',micNo:'Mic tidak disokong di sini. Tekan kotak dan guna butang mic pada papan kekunci iPhone.',micDeny:'Mic tidak dibenarkan. Guna butang mic pada papan kekunci iPhone.',micNoSpeech:'Tiada suara dikesan. Cuba lagi.',micErr:'Mic gagal ({n}). Guna mic pada papan kekunci.',micListen:'Sedang mendengar… cakap sekarang, tekan Berhenti bila siap.',
-copied:'Teks disalin.',selected:'Teks telah dipilih — tekan Copy.',cleared:' Borang telah dikosongkan. Edit semula di tab Rekod.',savedRec:'Disimpan dalam Rekod.',newForm:'Borang baru.',
+copied:'Teks disalin.',selected:'Teks telah dipilih — tekan Copy.',cleared:' Borang telah dikosongkan. Kemas kini semula di tab Progress.',savedRec:'Disimpan dalam Progress.',newForm:'Borang baru.',
 pdfNoLib:'Modul PDF belum dimuat. Buka app sekali dengan internet.',pdfFail:'Gagal membuat PDF: ',pdfSent:'PDF dihantar dan disimpan.',pdfNotSent:'Tidak dihantar. Data masih dalam borang.',pdfDl:'PDF dimuat turun.',
 rTitle:'LAPORAN LAWATAN TAPAK',rClient:'Klien',rProj:'Projek',rLoc:'Lokasi',rDate:'Tarikh',rPurp:'Tujuan',rStatus:'Status',rDone:'% siap',byRoom:'Butiran ikut ruang',room:'Ruang',noDesc:'(tiada penerangan)',photosInPdf:'(Gambar ada dalam laporan PDF)',roomsList:'Ruang terlibat',detailsInPdf:'(Butiran dan gambar setiap ruang ada dalam laporan PDF)',vid:'Video & gambar',vidPdf:'Video & gambar (Google Drive)',link:'Link',openLink:'Buka link',cont:'(sambungan)',page:'Muka',file:'Laporan',
 months:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogos','Sep','Okt','Nov','Dis'],locale:'ms-MY',speech:'ms-MY',
@@ -290,7 +298,7 @@ awal:{hint:'Mod lawatan pertama: tulis keadaan tapak dan kehendak klien. Satu pe
 biasa:{hint:'',peme:['Pemerhatian','cth: Kerja plaster siling 80% siap'],isu:['Isu ditemui','cth: Paip sinki dapur bocor'],cad:['Tindakan / cadangan','cth: Kontraktor baiki paip esok'],next:['Langkah seterusnya','cth: Lawatan seterusnya Isnin depan']},
 opt:{}
 },en:{
-appTitle:'Site Visit Report',appSub:'Fill in after the site visit, attach a Google Drive link and send it straight to the client.',ver:'Version',tNew:'New report',tHist:'Records',tSet:'Settings',
+appTitle:'Site Visit Report',appSub:'Fill in after the site visit, attach a Google Drive link and send it straight to the client.',ver:'Version',tNew:'New report',tHist:'In progress',tDone:'Completed',tSet:'Settings',
 hClient:'Client & location',lKlien:'Client name',lTel:'Client WhatsApp no. <span class="o">(optional)</span>',lProjek:'Project / job title',lLokasi:'Site location',lTarikh:'Visit date',lMasa:'Time',lTujuan:'Purpose of visit',
 hFind:'Findings',lStatus:'Overall status',lMaju:'Work progress <span class="o">(%, leave blank if not started)</span>',stNone:'— Not needed —',gBefore:'Before work',gDuring:'During work',gAfter:'After work',
 addCf:'+ Add custom field',cfHint:'Custom fields are saved as your format for future reports.',newCf:'New field name',cfPh:'e.g. Weather',add:'Add',delCf:'Remove field',
@@ -302,7 +310,7 @@ hLinks:'Video & photo folder',drv:'Create Google Drive folder for this client',d
 linksHint:'The folder is created in your Drive ("Laporan Site Visit") and the link is added to the report. The client can open it without requesting access.',
 linkPh:'Label (e.g. Site video)',delLink:'Remove link',defLink:'Site video',folderLbl:'Photo & video folder',notDrive:'Not a Google Drive link',
 hMsg:'Message to client',chars:'characters',pdf:'Send PDF report with photos',waC:'Send to client WhatsApp',waP:'Send via WhatsApp (choose contact)',copy:'Copy text',save:'Save record',reset:'Clear form',resetC:'Tap again to clear',
-hHist:'Report records',qPh:'Search client / project / location',histHint:'Records are stored on this device only.',open:'Open',del:'Delete',delQ:'Delete?',empty:'No records yet.',
+hHist:'Work in progress',hDone:'Completed work',qPh:'Search client / project / location',histHint:'Tap Update to add progress photos on the next visit. Tap Complete when all work is done. Records are stored on this device only.',doneHint:'Finished jobs. Tap Reopen to move one back to In progress.',upd:'Update',markDone:'Complete ✓',markDoneQ:'Confirm complete?',reopen:'Reopen',doneToast:'Moved to Completed.',reopenToast:'Moved back to In progress.',emptyDone:'No completed work yet.',doneOn:'Completed',progCount:'{n} progress photos',addProg:'+ Progress photo (new visit)',progN:'Progress {n}',progPh:'Current state, e.g. wall half demolished',progAdded:'Progress photo added.',progMsg:'Progress update: {n} progress photos (see PDF)',open:'Open',del:'Delete',delQ:'Delete?',empty:'No work in progress yet.',
 hSet:'Sender settings',lsNama:'Your name',lsSyk:'Company name',lsTel:'Phone no.',lsPem:'Opening greeting',lsPen:'Closing note',lsDrive:'Google Drive connection link <span class="o">(Apps Script Web app URL)</span>',drvTest:'Test Drive connection',
 setHint:'Saved automatically and included in every message. Leave the greetings blank to use the default for each language.',
 defPem:'Dear Sir/Madam, please find below the site visit report for your reference.',defPen:'Should you have any questions, please contact me. Thank you.',
@@ -310,7 +318,7 @@ needKlien:'Enter the client name first.',storFull:'Storage full — delete old r
 drvNoSet:'Drive connection is not set up. Fill it in under Settings.',drvMaking:'Creating folder…',drvOk:'Folder "{n}" created and link added.',drvBadLink:'The Drive connection link in Settings is invalid.',drvFail:'Could not create the folder. Check internet / Drive connection.',
 testing:'Testing…',drvTestOk:'Drive connection OK ✔',drvTestSetup:'The link must start with https://script.google.com/… and end with /exec',drvTestFail:'Cannot connect. Make sure Deploy: Who has access = Anyone.',
 mic:'Speak',micStop:'Stop',mark:'Mark up',mkTitle:'Mark up photo',mkPen:'Pen',mkArrow:'Arrow',mkBox:'Box',mkText:'Text',mkTextPh:'Type text, then tap on the photo',mkUndo:'Undo',mkClear:'Clear all',mkCancel:'Cancel',mkSave:'Save',mkSaved:'Markup saved.',mkHint:'Draw directly on the photo with your finger.',colRed:'Red',colYel:'Yellow',colWhite:'White',colBlue:'Blue',colBlack:'Black',micNo:'Mic not supported here. Tap the box and use the mic on the iPhone keyboard.',micDeny:'Mic not allowed. Use the mic on the iPhone keyboard.',micNoSpeech:'No speech detected. Try again.',micErr:'Mic failed ({n}). Use the keyboard mic.',micListen:'Listening… speak now, tap Stop when done.',
-copied:'Text copied.',selected:'Text selected — tap Copy.',cleared:' Form cleared. Edit again in the Records tab.',savedRec:'Saved to Records.',newForm:'New form.',
+copied:'Text copied.',selected:'Text selected — tap Copy.',cleared:' Form cleared. Update it again in the In progress tab.',savedRec:'Saved to In progress.',newForm:'New form.',
 pdfNoLib:'PDF module not loaded yet. Open the app once with internet.',pdfFail:'Could not create PDF: ',pdfSent:'PDF sent and saved.',pdfNotSent:'Not sent. Data is still in the form.',pdfDl:'PDF downloaded.',
 rTitle:'SITE VISIT REPORT',rClient:'Client',rProj:'Project',rLoc:'Location',rDate:'Date',rPurp:'Purpose',rStatus:'Status',rDone:'% complete',byRoom:'Details by room',room:'Room',noDesc:'(no description)',photosInPdf:'(Photos are in the PDF report)',roomsList:'Areas involved',detailsInPdf:'(Details and photos for each area are in the PDF report)',vid:'Videos & photos',vidPdf:'Videos & photos (Google Drive)',link:'Link',openLink:'Open link',cont:'(continued)',page:'Page',file:'Report',
 months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],locale:'en-MY',speech:'en-US',
@@ -368,8 +376,6 @@ $('drvTest').onclick=async()=>{const b=$('drvTest');b.disabled=true;b.textConten
 const getLinks=()=>[...$('links').children].map(r=>({l:r.querySelector('.ll').value.trim(),u:r.querySelector('.lu').value.trim()}));
 
 /* ruang & gambar */
-const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
-const PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/><path d="M14 6l3 3"/></svg>';
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
 function mic(btn,ta){
   if(rec){rec.stop();return}
@@ -378,12 +384,15 @@ function mic(btn,ta){
   const base=ta.value.trim()?ta.value.replace(/\s*$/,' '):'';let fin='';
   rec.onresult=e=>{let tmp='';for(let k=e.resultIndex;k<e.results.length;k++){const t=e.results[k][0].transcript;if(e.results[k].isFinal)fin+=t+' ';else tmp+=t}ta.value=(base+fin+tmp).replace(/\s+$/,tmp?'':' ');ta.dispatchEvent(new Event('input',{bubbles:true}))};
   rec.onerror=e=>toast(e.error==='not-allowed'||e.error==='service-not-allowed'?t('micDeny'):e.error==='no-speech'?t('micNoSpeech'):t('micErr',e.error));
-  rec.onend=()=>{rec=null;btn.classList.remove('on');btn.innerHTML=MIC+esc(t('mic'));ta.value=ta.value.trim();ta.dispatchEvent(new Event('input',{bubbles:true}))};
-  try{rec.start();btn.classList.add('on');btn.innerHTML=MIC+esc(t('micStop'));toast(t('micListen'))}catch(err){rec=null;toast(t('micDeny'))}
+  rec.onend=()=>{rec=null;btn.classList.remove('on');btn.textContent=t('mic');ta.value=ta.value.trim();ta.dispatchEvent(new Event('input',{bubbles:true}))};
+  try{rec.start();btn.classList.add('on');btn.textContent=t('micStop');toast(t('micListen'))}catch(err){rec=null;toast(t('micDeny'))}
 }
+const ph=(i,j,k)=>{const p=areas[i]&&areas[i].photos[j];return k===undefined||k===''||k===null?p:p&&(p.prog||[])[k]};
 function renderAreas(){
   $('areas').innerHTML=areas.map((a,i)=>`<div class="area"><div class="ah"><input class="an" data-a="${i}" list="areaList" placeholder="${esc(t('areaPh'))}" value="${esc(a.name)}" aria-label="${esc(t('areaAria'))}"><button type="button" class="x" data-ra="${i}" aria-label="${esc(t('delRoom'))}">×</button></div>`+
-    a.photos.map((p,j)=>`<div class="pi"><div class="pimg"><img src="${esc(p.img)}" alt="${esc(t('photo'))} ${j+1}"><span>${j+1}</span></div><div class="pd"><textarea data-a="${i}" data-p="${j}" placeholder="${esc(t('descPh',j+1))}" aria-label="${esc(t('descPh',j+1))}">${esc(p.desc)}</textarea><div class="pb"><button type="button" class="mic" data-mic="${i}-${j}">${MIC}${esc(t('mic'))}</button><button type="button" class="mic mkb" data-mk="${i}-${j}">${PEN}${esc(t('mark'))}</button><button type="button" data-up="${i}-${j}" ${j?'':'disabled'} aria-label="${esc(t('up'))}">${esc(t('up'))}</button><button type="button" data-rp="${i}-${j}">${esc(t('remove'))}</button></div></div></div>`).join('')+
+    a.photos.map((p,j)=>`<div class="pi"><div class="pimg"><img src="${esc(p.img)}" alt="${esc(t('photo'))} ${j+1}"><span>${j+1}</span></div><div class="pd"><textarea data-a="${i}" data-p="${j}" placeholder="${esc(t('descPh',j+1))}" aria-label="${esc(t('descPh',j+1))}">${esc(p.desc)}</textarea><div class="pb"><button type="button" class="mic" data-mic="${i}-${j}">${esc(t('mic'))}</button><button type="button" class="mic mkb" data-mk="${i}-${j}">${esc(t('mark'))}</button><button type="button" data-up="${i}-${j}" ${j?'':'disabled'} aria-label="${esc(t('up'))}">${esc(t('up'))}</button><button type="button" data-rp="${i}-${j}">${esc(t('remove'))}</button></div></div>`+
+      ((p.prog&&p.prog.length)||curId?`<div class="prog">`+(p.prog||[]).map((q,k)=>`<div class="pq"><span class="tag">${esc(t('progN',k+1))} · ${esc(fmtD(q.date))}</span><img src="${esc(q.img)}" alt="${esc(t('progN',k+1))}"><textarea data-a="${i}" data-p="${j}" data-k="${k}" placeholder="${esc(t('progPh'))}" aria-label="${esc(t('progN',k+1))}">${esc(q.desc)}</textarea><div class="pb p3"><button type="button" class="mic" data-mic="${i}-${j}-${k}">${esc(t('mic'))}</button><button type="button" class="mic mkb" data-mk="${i}-${j}-${k}">${esc(t('mark'))}</button><button type="button" data-rk="${i}-${j}-${k}">${esc(t('remove'))}</button></div></div>`).join('')+
+        (curId?`<label class="addq">${esc(t('addProg'))}<input type="file" accept="image/*" data-fp="${i}-${j}" hidden></label>`:'')+`</div>`:'')+`</div>`).join('')+
     `<label class="addp">${esc(t('addP'))}${a.photos.length?'':esc(t('addPmany'))}<input type="file" accept="image/*" multiple data-f="${i}" hidden></label></div>`).join('');
 }
 async function toImg(file){
@@ -396,15 +405,18 @@ async function toImg(file){
   }finally{URL.revokeObjectURL(url)}
 }
 $('addA').onclick=()=>{areas.push({name:'',photos:[]});renderAreas();const L=$('areas').querySelectorAll('.an');L[L.length-1].focus();update()};
-$('areas').addEventListener('input',e=>{const el=e.target,i=+el.dataset.a;if(!areas[i])return;if(el.classList.contains('an'))areas[i].name=el.value;else if(el.dataset.p!==undefined)areas[i].photos[+el.dataset.p].desc=el.value});
-$('areas').addEventListener('change',async e=>{const el=e.target;if(el.dataset.f===undefined)return;const i=+el.dataset.f,fs=[...el.files];if(!fs.length)return;
+$('areas').addEventListener('input',e=>{const el=e.target,i=+el.dataset.a;if(!areas[i])return;if(el.classList.contains('an'))areas[i].name=el.value;else if(el.dataset.p!==undefined){const p=ph(i,+el.dataset.p,el.dataset.k===undefined?undefined:+el.dataset.k);if(p)p.desc=el.value}});
+$('areas').addEventListener('change',async e=>{const el=e.target;
+  if(el.dataset.fp){const[i,j]=el.dataset.fp.split('-').map(Number);const f=el.files[0];if(!f)return;toast(t('processing',1));try{const q=await toImg(f);q.date=today();const p=areas[i].photos[j];(p.prog=p.prog||[]).push(q);renderAreas();update();toast(t('progAdded'))}catch(err){toast(t('imgFail'))}return}
+  if(el.dataset.f===undefined)return;const i=+el.dataset.f,fs=[...el.files];if(!fs.length)return;
   toast(t('processing',fs.length));
   for(const f of fs){try{areas[i].photos.push(await toImg(f))}catch(err){toast(t('imgFail'))}}
   renderAreas();update();toast(t('added',fs.length))});
 $('areas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.ra!==undefined){const i=+b.dataset.ra;if(areas[i].photos.length&&!b.dataset.c){b.dataset.c=1;b.textContent='?';toast(t('confirmRoom'));return}areas.splice(i,1)}
-  else if(b.dataset.mk){const[i,j]=b.dataset.mk.split('-').map(Number);mkOpen(i,j);return}
-  else if(b.dataset.mic){const[i,j]=b.dataset.mic.split('-');mic(b,$('areas').querySelector(`textarea[data-a="${i}"][data-p="${j}"]`));return}
+  else if(b.dataset.mk){const[i,j,k]=b.dataset.mk.split('-').map(Number);mkOpen(i,j,k);return}
+  else if(b.dataset.mic){const[i,j,k]=b.dataset.mic.split('-');mic(b,$('areas').querySelector(k===undefined?`textarea[data-a="${i}"][data-p="${j}"]:not([data-k])`:`textarea[data-a="${i}"][data-p="${j}"][data-k="${k}"]`));return}
+  else if(b.dataset.rk){const[i,j,k]=b.dataset.rk.split('-').map(Number);if(!b.dataset.c){b.dataset.c=1;b.textContent=t('delQ');return}areas[i].photos[j].prog.splice(k,1)}
   else if(b.dataset.rp){const[i,j]=b.dataset.rp.split('-').map(Number);areas[i].photos.splice(j,1)}
   else if(b.dataset.up){const[i,j]=b.dataset.up.split('-').map(Number);const P=areas[i].photos;[P[j-1],P[j]]=[P[j],P[j-1]]}
   else return;renderAreas();update()});
@@ -420,7 +432,7 @@ function drawShape(x,s){x.strokeStyle=x.fillStyle=s.c;x.lineWidth=s.w;x.lineCap=
   else if(s.k==='text'){x.font='700 '+(s.w*7)+'px Inter,Arial,sans-serif';x.textBaseline='middle';x.lineWidth=s.w*1.4;x.strokeStyle=(s.c==='#ffffff'||s.c==='#ffd400')?'#000':'#fff';x.strokeText(s.s,s.a[0],s.a[1]);x.fillStyle=s.c;x.fillText(s.s,s.a[0],s.a[1])}}
 function mkDraw(){if(!MK.img)return;mkX.drawImage(MK.img,0,0,mkC.width,mkC.height);MK.shapes.forEach(s=>drawShape(mkX,s));if(MK.cur)drawShape(mkX,MK.cur)}
 function mkTool(k){MK.tool=k;document.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===k));$('mkTxt').hidden=k!=='text';if(k==='text')$('mkTxt').focus()}
-function mkOpen(i,j){const p=areas[i].photos[j];MK.i=i;MK.j=j;MK.cur=null;MK.shapes=JSON.parse(JSON.stringify(p.marks||[]));
+function mkOpen(i,j,k){const p=ph(i,j,isNaN(k)?undefined:k);if(!p)return;MK.i=i;MK.j=j;MK.k=isNaN(k)?undefined:k;MK.cur=null;MK.shapes=JSON.parse(JSON.stringify(p.marks||[]));
   const im=new Image();im.onload=()=>{MK.img=im;mkC.width=im.naturalWidth;mkC.height=im.naturalHeight;mkDraw()};im.src=p.orig||p.img;
   $('mk').hidden=false;document.body.style.overflow='hidden';mkTool('pen')}
 function mkClose(){$('mk').hidden=true;document.body.style.overflow='';MK.img=null;MK.cur=null}
@@ -437,7 +449,7 @@ document.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>{MK.col=b.datas
 $('mkUndo').onclick=()=>{MK.shapes.pop();mkDraw()};
 $('mkClear').onclick=()=>{MK.shapes=[];mkDraw()};
 $('mkCancel').onclick=mkClose;
-$('mkSave').onclick=()=>{const p=areas[MK.i]&&areas[MK.i].photos[MK.j];if(!p||!MK.img){mkClose();return}
+$('mkSave').onclick=()=>{const p=ph(MK.i,MK.j,MK.k);if(!p||!MK.img){mkClose();return}
   if(!p.orig)p.orig=p.img;MK.cur=null;mkDraw();
   if(MK.shapes.length){p.marks=MK.shapes;p.img=mkC.toDataURL('image/jpeg',.85)}else{p.img=p.orig;delete p.orig;delete p.marks}
   mkClose();renderAreas();update();toast(t('mkSaved'))};
@@ -459,7 +471,7 @@ function build(d){
   const M=mode(d);m+=block(M.peme[0],d.peme)+block(M.isu[0],d.isu)+block(M.cad[0],d.cad)+block(M.next[0],d.next);
   Object.entries(d.cf||{}).forEach(([k,v])=>m+=block(k,v));
   const A=(d.areas||[]).filter(a=>a.photos.some(p=>p.desc.trim())||a.name.trim());
-  if(A.length){m+=`\n*${t('roomsList')} (${A.length})*\n`+A.map((a,i)=>`${i+1}. ${a.name.trim()||t('room')+' '+(i+1)}`).join('\n')+'\n'+t('detailsInPdf')+'\n'}
+  if(A.length){m+=`\n*${t('roomsList')} (${A.length})*\n`+A.map((a,i)=>`${i+1}. ${a.name.trim()||t('room')+' '+(i+1)}`).join('\n')+'\n'+t('detailsInPdf')+'\n';const np=A.reduce((n,a)=>n+a.photos.reduce((m,p)=>m+(p.prog||[]).length,0),0);if(np)m+=t('progMsg',np)+'\n'}
   const ls=(d.links||[]).filter(x=>x.u);
   if(ls.length){m+=`\n*${t('vid')}*\n`+ls.map(x=>`▶ ${x.l||t('link')}: ${x.u}`).join('\n')+'\n'}
   m+='\n'+closing()+'\n';
@@ -487,7 +499,7 @@ $('f').addEventListener('submit',e=>e.preventDefault());
 /* simpan rekod: kemas kini rekod sama jika dah wujud */
 function saveRec(){const d=JSON.parse(JSON.stringify(getData()));if(!d.klien.trim())return false;
   if(!curId)curId=Date.now();d.id=curId;d.saved=new Date().toLocaleString(t('locale'));
-  const i=hist.findIndex(h=>h.id===curId);i>=0?hist[i]=d:hist.unshift(d);saveHist();renderHist();return true}
+  const i=hist.findIndex(h=>h.id===curId);if(i>=0){d.done=hist[i].done;d.doneAt=hist[i].doneAt;hist[i]=d}else hist.unshift(d);saveHist();renderHist();return true}
 /* lepas hantar/simpan: rekod disimpan, borang kosong untuk klien seterusnya */
 function done(msg){saveRec();setTimeout(()=>{blank();scrollTo(0,0);toast(msg+t('cleared'))},700)}
 $('save').onclick=()=>{if(!$('klien').value.trim()){toast(t('needKlien'));$('klien').focus();return}done(t('savedRec'))};
@@ -517,7 +529,14 @@ function makePdf(d){
       const h=Math.max(ih,7+L.length*5);need(h+6);
       doc.setFillColor(244,243,240);doc.rect(M+4,y,bw,ih,'F');doc.addImage(p.img,'JPEG',M+4+(bw-iw)/2,y,iw,ih,undefined,'FAST');
       doc.setFont('helvetica','bold');doc.setTextColor(...OR);doc.text(t('photo')+' '+(j+1),tx,y+4);
-      doc.setFont('helvetica','normal');doc.setTextColor(...INK);doc.text(L,tx,y+10);y+=h+6});
+      doc.setFont('helvetica','normal');doc.setTextColor(...INK);doc.text(L,tx,y+10);y+=h+6;
+      (p.prog||[]).forEach((q,k)=>{const X0=M+12,bw2=70,room2=H-16-y-6,bh2=room2<56&&room2>=40?room2:56,r2=Math.min(bw2/(q.w||4),bh2/(q.h||3)),iw2=(q.w||4)*r2,ih2=(q.h||3)*r2;
+        const tx2=X0+bw2+6,tw2=W-M-tx2;const L2=doc.splitTextToSize(q.desc.trim()||'-',tw2);const h2=Math.max(ih2,7+L2.length*5);need(h2+6);
+        doc.setDrawColor(31,157,85);doc.setLineWidth(.6);doc.line(M+8,y-3,M+8,y+ih2);
+        doc.setFillColor(244,243,240);doc.rect(X0,y,bw2,ih2,'F');doc.addImage(q.img,'JPEG',X0+(bw2-iw2)/2,y,iw2,ih2,undefined,'FAST');
+        doc.setFont('helvetica','bold');doc.setTextColor(31,157,85);doc.text(t('progN',k+1)+' · '+fmtD(q.date),tx2,y+4);
+        doc.setFont('helvetica','normal');doc.setTextColor(...INK);doc.text(L2,tx2,y+10);y+=h2+6});
+      doc.setLineWidth(.2)});
     y+=2;cur=''});
   const ls=(d.links||[]).filter(x=>x.u);
   if(ls.length){sec(t('vidPdf'));ls.forEach(x=>{need(11);doc.setTextColor(26,92,200);doc.setFont('helvetica','bold');doc.textWithLink('> '+(x.l||t('openLink')),M+4,y,{url:x.u});y+=4.5;
@@ -539,15 +558,23 @@ $('pdf').onclick=()=>{const d=getData();
 $('reset').onclick=()=>{if($('reset').dataset.c){delete $('reset').dataset.c;$('reset').textContent=t('reset');blank();toast(t('newForm'))}else{$('reset').dataset.c=1;$('reset').textContent=t('resetC');setTimeout(()=>{delete $('reset').dataset.c;$('reset').textContent=t('reset')},3000)}};
 
 /* history */
+let hMode='prog';
 function renderHist(){
-  $('hc').textContent=hist.length;const q=$('q').value.toLowerCase();
-  const L=hist.filter(h=>[h.klien,h.projek,h.lokasi].join(' ').toLowerCase().includes(q));
-  $('hl').innerHTML=L.length?L.map(h=>`<li><div><b>${esc(h.klien||'-')}</b><span>${esc([h.projek,h.lokasi].filter(Boolean).join(' · '))}<br>${esc(fmtD(h.tarikh))} · ${esc(opt(h.status||''))}</span></div><button data-o="${h.id}">${esc(t('open'))}</button><button data-d="${h.id}" aria-label="${esc(t('del'))}">×</button></li>`).join(''):`<li class="empty" style="display:block;border:0;background:none">${esc(t('empty'))}</li>`;
+  $('hc').textContent=hist.filter(h=>!h.done).length;$('dc').textContent=hist.filter(h=>h.done).length;
+  $('hTitle').textContent=t(hMode==='done'?'hDone':'hHist');$('hHint').textContent=t(hMode==='done'?'doneHint':'histHint');
+  const q=$('q').value.toLowerCase();
+  const L=hist.filter(h=>!!h.done===(hMode==='done')&&[h.klien,h.projek,h.lokasi].join(' ').toLowerCase().includes(q));
+  const np=h=>(h.areas||[]).reduce((n,a)=>n+(a.photos||[]).reduce((m,p)=>m+(p.prog||[]).length,0),0);
+  $('hl').innerHTML=L.length?L.map(h=>`<li class="${h.done?'dn':''}"><div><b>${esc(h.klien||'-')}</b><span>${esc([h.projek,h.lokasi].filter(Boolean).join(' · '))}<br>${esc(fmtD(h.tarikh))} · ${h.done?esc(t('doneOn'))+' '+esc(fmtD(h.doneAt)):esc(opt(h.status||''))}${np(h)?' · '+esc(t('progCount',np(h))):''}</span></div><div class="hb">`+
+    (h.done?`<button data-o="${h.id}">${esc(t('open'))}</button><button data-r="${h.id}">${esc(t('reopen'))}</button>`:`<button data-o="${h.id}">${esc(t('upd'))}</button><button class="ok" data-c="${h.id}">${esc(t('markDone'))}</button>`)+
+    `<button data-d="${h.id}" aria-label="${esc(t('del'))}">×</button></div></li>`).join(''):`<li class="empty" style="display:block;border:0;background:none">${esc(t(hMode==='done'?'emptyDone':'empty'))}</li>`;
 }
 $('q').oninput=renderHist;
-$('hl').addEventListener('click',e=>{const o=e.target.dataset.o,dd=e.target.dataset.d;
+$('hl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const{o,d:dd,c,r:ro}=b.dataset;
   if(o){const h=hist.find(x=>x.id==o);if(h){load(h);show('New')}}
-  if(dd){if(e.target.dataset.c){hist=hist.filter(x=>x.id!=dd);if(curId==dd)curId=0;saveHist();renderHist()}else{e.target.dataset.c=1;e.target.textContent=t('delQ')}}});
+  if(c){if(!b.dataset.sure){b.dataset.sure=1;b.textContent=t('markDoneQ');return}const h=hist.find(x=>x.id==c);if(h){h.done=true;h.doneAt=today();h.status='Selesai';saveHist();if(curId==c){$('status').value='Selesai';update()}renderHist();toast(t('doneToast'))}}
+  if(ro){const h=hist.find(x=>x.id==ro);if(h){h.done=false;delete h.doneAt;h.status='Kerja sedang berjalan';saveHist();renderHist();toast(t('reopenToast'))}}
+  if(dd){if(b.dataset.sure){hist=hist.filter(x=>x.id!=dd);if(curId==dd)curId=0;saveHist();renderHist()}else{b.dataset.sure=1;b.textContent=t('delQ')}}});
 
 /* settings */
 S.forEach(k=>{$(k).value=set[k]||'';$(k).addEventListener('input',()=>{set[k]=$(k).value;store.set('sv_set',set);update()})});
@@ -556,8 +583,8 @@ S.forEach(k=>{$(k).value=set[k]||'';$(k).addEventListener('input',()=>{set[k]=$(
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;store.set('sv_lang',lang);applyLang();renderAreas();renderHist();update()});
 applyLang();
 /* tabs */
-function show(v){['New','Hist','Set'].forEach(x=>{$('v'+x).hidden=x!==v;$('t'+x).setAttribute('aria-pressed',x===v)});scrollTo(0,0)}
-$('tNew').onclick=()=>show('New');$('tHist').onclick=()=>{renderHist();show('Hist')};$('tSet').onclick=()=>show('Set');
+function show(v){const vw=v==='Done'?'Hist':v;['New','Hist','Set'].forEach(x=>$('v'+x).hidden=x!==vw);['New','Hist','Done','Set'].forEach(x=>$('t'+x).setAttribute('aria-pressed',x===v));scrollTo(0,0)}
+$('tNew').onclick=()=>show('New');$('tHist').onclick=()=>{hMode='prog';renderHist();show('Hist')};$('tDone').onclick=()=>{hMode='done';renderHist();show('Done')};$('tSet').onclick=()=>show('Set');
 
 (async()=>{
   let h=await idb.get('hist');if(!h){h=store.get('sv_hist',[]);if(h.length)idb.set('hist',h)}hist=h||[];

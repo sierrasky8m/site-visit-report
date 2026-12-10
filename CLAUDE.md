@@ -10,9 +10,9 @@ Borang laporan lawatan tapak untuk Faizal. Isi selepas balik site, tampal link G
   - `sv_cf` – senarai label ruangan tambahan (format sendiri)
   - `sv_hist`, `sv_draft` – LAMA (v1), hanya dibaca sekali untuk migrasi
 - IndexedDB `sv`, store `kv` (gambar terlalu besar untuk localStorage):
-  - `hist` – rekod laporan (array, terbaru di depan, setiap rekod ada `id`)
+  - `hist` – rekod/projek (array, terbaru di depan; `id`, `done` (bool), `doneAt`). Tab Progress = !done, tab Selesai = done.
   - `draft` – draf borang semasa
-- Struktur laporan: medan `F` + `cf` + `links[{l,u}]` + `areas[{name, photos[{img(dataURL JPEG ≤1600px, hasil akhir), w, h, desc, orig?(gambar asal sebelum conteng), marks?[{k:pen|arrow|box|text, c, w, p|a,b, s}]}]}]`
+- Struktur laporan: medan `F` + `cf` + `links[{l,u}]` + `areas[{name, photos[{img(dataURL JPEG ≤1600px, hasil akhir), w, h, desc, orig?(gambar asal sebelum conteng), marks?[{k:pen|arrow|box|text, c, w, p|a,b, s}], prog?[{img,w,h,desc,date,orig?,marks?}] (gambar progress lawatan berikutnya)}]}]`
 - PDF bergambar dijana dalam browser (jsPDF 2.5.1 dari cdnjs) → Web Share (WhatsApp) atau muat turun.
 - Service worker (`sw.js`): network-first, cache untuk offline.
 
@@ -51,6 +51,7 @@ Telefon: buka URL di Chrome → menu ⋮ → Install app / Add to Home screen. i
 
 ## Rekod tugasan
 - 2026-12-09: Versi pertama. Fail: index.html, manifest.webmanifest, sw.js, icons/*, CLAUDE.md. Belum: susun borang ikut format sebenar Faizal.
+- 2026-12-10: Progress projek: tab Progress/Selesai (ganti Rekod), Kemas kini → tambah gambar progress di bawah gambar asal (bertarikh, boleh Cakap/Conteng), butang Selesai ✓ / Buka semula; PDF tunjuk progress bawah setiap gambar; mesej tambah baris kemas kini kemajuan. Baris butang gambar jadi 4 lajur sama lebar, tanpa ikon. Fungsi: ph(), renderAreas, renderHist(hMode), saveRec kekalkan done (Versi 19, sw sv-v19).
 - 2026-12-10: Conteng atas gambar (butang Conteng/Mark up): Pen, Anak panah, Kotak, Teks; 5 warna; Undo/Padam semua; boleh edit semula (marks atas orig). Fungsi: mkOpen, drawShape, mkDraw, mkSave (Versi 18, sw sv-v18).
 - 2026-12-09: Buang input link manual & butang Tambah link; link hanya dari butang Buat folder Drive (#links tersembunyi, data `links` kekal) (Versi 17, sw sv-v17).
 - 2026-12-09: Buang butang Salin teks (Versi 16, sw sv-v16).
