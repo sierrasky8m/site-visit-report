@@ -51,6 +51,7 @@ Telefon: buka URL di Chrome → menu ⋮ → Install app / Add to Home screen. i
 
 ## Rekod tugasan
 - 2026-12-09: Versi pertama. Fail: index.html, manifest.webmanifest, sw.js, icons/*, CLAUDE.md. Belum: susun borang ikut format sebenar Faizal.
+- 2026-12-16: Conteng: alat Alih (seret pen/kotak/anak panah/teks). Fungsi: pick, shiftShape (Versi 22, sw sv-v22).
 - 2026-12-16: Conteng: alat Pemadam (sentuh/sapu untuk padam satu bentuk: pen, anak panah, kotak, teks). Fungsi: dSeg, hit, eraseAt (Versi 21, sw sv-v21).
 - 2026-12-16: Conteng: pilihan Saiz tulisan (Kecil .5 / Sedang .75 / Besar 1, simpan `z` dalam shape teks); teks dialih masuk supaya tak terpotong di tepi gambar (Versi 20, sw sv-v20).
 - 2026-12-10: Progress projek: tab Progress/Selesai (ganti Rekod), Kemas kini → tambah gambar progress di bawah gambar asal (bertarikh, boleh Cakap/Conteng), butang Selesai ✓ / Buka semula; PDF tunjuk progress bawah setiap gambar; mesej tambah baris kemas kini kemajuan. Baris butang gambar jadi 4 lajur sama lebar, tanpa ikon. Fungsi: ph(), renderAreas, renderHist(hMode), saveRec kekalkan done (Versi 19, sw sv-v19).
