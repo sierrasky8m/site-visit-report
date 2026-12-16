@@ -45,7 +45,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <header class="top">
   <div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="ms" aria-pressed="true">BM</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
   <h1 data-i="appTitle">Laporan Site Visit</h1>
-  <p><span data-i="appSub">Isi selepas lawatan tapak, lampirkan link Google Drive dan hantar terus kepada klien.</span> <span style="opacity:.6;font-size:13px">· <span data-i="ver">Versi</span> 23</span></p>
+  <p><span data-i="appSub">Isi selepas lawatan tapak, lampirkan link Google Drive dan hantar terus kepada klien.</span> <span style="opacity:.6;font-size:13px">· <span data-i="ver">Versi</span> 24</span></p>
   <div class="tabs" role="tablist">
     <button id="tNew" aria-pressed="true" data-i="tNew">Laporan baru</button>
     <button id="tHist" aria-pressed="false"><span data-i="tHist">Progress</span> (<span id="hc">0</span>)</button>
@@ -549,6 +549,7 @@ function makePdf(d){
   doc.setDrawColor(220,218,212);doc.line(M,y,W-M,y);y+=8;doc.setFont('helvetica','normal');
   const MD=mode(d);[[MD.peme[0],d.peme],[MD.isu[0],d.isu],[MD.cad[0],d.cad],[MD.next[0],d.next],...Object.entries(d.cf||{})].forEach(([t,v])=>{if(lines(v).length){sec(t);para(v)}});
   (d.areas||[]).filter(a=>a.photos.length||a.name.trim()).forEach(a=>{
+    if(a.photos.length)need(16+70); /* tajuk ruang mesti satu muka dengan gambar pertamanya */
     sec(a.name.trim()||t('room'));cur=a.name.trim()||t('room');
     a.photos.forEach((p,j)=>{
       const bw=80,room=H-16-y-6,bh=room<64&&room>=44?room:64,r=Math.min(bw/(p.w||4),bh/(p.h||3)),iw=(p.w||4)*r,ih=(p.h||3)*r;
