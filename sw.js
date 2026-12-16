@@ -1,5 +1,5 @@
 // Tukar VERSION setiap kali update fail supaya telefon ambil versi baru.
-const VERSION = 'sv-v22';
+const VERSION = 'sv-v23';
 const ASSETS = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 

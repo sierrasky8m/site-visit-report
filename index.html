@@ -45,7 +45,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <header class="top">
   <div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="ms" aria-pressed="true">BM</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
   <h1 data-i="appTitle">Laporan Site Visit</h1>
-  <p><span data-i="appSub">Isi selepas lawatan tapak, lampirkan link Google Drive dan hantar terus kepada klien.</span> <span style="opacity:.6;font-size:13px">· <span data-i="ver">Versi</span> 22</span></p>
+  <p><span data-i="appSub">Isi selepas lawatan tapak, lampirkan link Google Drive dan hantar terus kepada klien.</span> <span style="opacity:.6;font-size:13px">· <span data-i="ver">Versi</span> 23</span></p>
   <div class="tabs" role="tablist">
     <button id="tNew" aria-pressed="true" data-i="tNew">Laporan baru</button>
     <button id="tHist" aria-pressed="false"><span data-i="tHist">Progress</span> (<span id="hc">0</span>)</button>
@@ -225,9 +225,11 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 .mk button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1d1f22}
 .mk .mkSave{background:var(--acc);border-color:var(--acc);color:#1d1f22}
 .mkStage{min-height:0;display:flex;align-items:center;justify-content:center;padding:4px;overflow:hidden}
-#mkC{max-width:100%;max-height:calc(100dvh - 250px);touch-action:none;border-radius:4px;background:#000}
+#mkC{display:block;touch-action:none;border-radius:4px;background:#000}
 .mkBar{display:grid;gap:8px;padding:8px 10px 12px}
 .mkRow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.mkTools{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.mkTools button{padding:0 2px;font-size:13px;min-height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mk .sw{width:42px;min-width:42px;padding:0;border-radius:50%;border:3px solid #555;background:var(--c)!important}
 .mk .sw[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--acc)}
 #mkTxt{background:#222;color:#fff;border-color:#555}
@@ -236,10 +238,10 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 </style>
 <div class="mk" id="mk" hidden role="dialog" aria-modal="true" aria-labelledby="mkTitle">
   <div class="mkTop"><button type="button" id="mkCancel" data-i="mkCancel">Batal</button><b id="mkTitle" data-i="mkTitle">Conteng gambar</b><button type="button" class="mkSave" id="mkSave" data-i="mkSave">Simpan</button></div>
-  <div class="mkStage"><canvas id="mkC"></canvas></div>
+  <div class="mkStage" id="mkStage"><canvas id="mkC"></canvas></div>
   <div class="mkBar">
     <p class="mkHint" data-i="mkHint">Lukis terus atas gambar dengan jari.</p>
-    <div class="mkRow"><button type="button" data-tool="pen" data-i="mkPen">Pen</button><button type="button" data-tool="arrow" data-i="mkArrow">Anak panah</button><button type="button" data-tool="box" data-i="mkBox">Kotak</button><button type="button" data-tool="text" data-i="mkText">Teks</button><button type="button" data-tool="move" data-i="mkMove">Alih</button><button type="button" data-tool="erase" data-i="mkErase">Pemadam</button></div>
+    <div class="mkTools"><button type="button" data-tool="pen" data-i="mkPen">Pen</button><button type="button" data-tool="arrow" data-i="mkArrow">Panah</button><button type="button" data-tool="box" data-i="mkBox">Kotak</button><button type="button" data-tool="text" data-i="mkText">Teks</button><button type="button" data-tool="move" data-i="mkMove">Alih</button><button type="button" data-tool="erase" data-i="mkErase">Padam</button></div>
     <input id="mkTxt" data-ip="mkTextPh" placeholder="Taip teks, kemudian tekan pada gambar" hidden>
     <div class="mkRow" id="mkSz" hidden><span class="mkLbl" data-i="mkSize">Saiz tulisan</span><button type="button" data-sz=".5" data-i="szS">Kecil</button><button type="button" data-sz=".75" aria-pressed="true" data-i="szM">Sedang</button><button type="button" data-sz="1" data-i="szL">Besar</button></div>
     <div class="mkRow"><button type="button" class="sw" data-col="#ff2d2d" style="--c:#ff2d2d" aria-pressed="true" data-ia="colRed"></button><button type="button" class="sw" data-col="#ffd400" style="--c:#ffd400" data-ia="colYel"></button><button type="button" class="sw" data-col="#ffffff" style="--c:#ffffff" data-ia="colWhite"></button><button type="button" class="sw" data-col="#1a73e8" style="--c:#1a73e8" data-ia="colBlue"></button><button type="button" class="sw" data-col="#111111" style="--c:#111111" data-ia="colBlack"></button>
@@ -291,7 +293,7 @@ defPem:'Assalamualaikum / Salam sejahtera. Berikut laporan lawatan tapak untuk r
 needKlien:'Isi nama klien dahulu.',storFull:'Storan penuh — padam rekod lama.',
 drvNoSet:'Sambungan Drive belum disediakan. Isi dalam Tetapan.',drvMaking:'Sedang membuat folder…',drvOk:'Folder "{n}" siap dan link telah dimasukkan.',drvBadLink:'Link sambungan Drive dalam Tetapan tidak betul.',drvFail:'Gagal membuat folder. Semak internet / sambungan Drive.',
 testing:'Sedang menguji…',drvTestOk:'Sambungan Drive OK ✔',drvTestSetup:'Link mesti bermula https://script.google.com/… dan berakhir /exec',drvTestFail:'Tidak dapat sambung. Pastikan Deploy: Who has access = Anyone.',
-mic:'Cakap',micStop:'Berhenti',mark:'Conteng',mkTitle:'Conteng gambar',mkPen:'Pen',mkArrow:'Anak panah',mkBox:'Kotak',mkText:'Teks',mkTextPh:'Taip teks, kemudian tekan pada gambar',mkSize:'Saiz tulisan',szS:'Kecil',szM:'Sedang',szL:'Besar',mkUndo:'Undo',mkClear:'Padam semua',mkCancel:'Batal',mkSave:'Simpan',mkSaved:'Contengan disimpan.',mkHint:'Lukis terus atas gambar dengan jari. Alih: seret contengan ke tempat lain. Pemadam: sentuh atau sapu untuk padam.',mkErase:'Pemadam',mkMove:'Alih',colRed:'Merah',colYel:'Kuning',colWhite:'Putih',colBlue:'Biru',colBlack:'Hitam',micNo:'Mic tidak disokong di sini. Tekan kotak dan guna butang mic pada papan kekunci iPhone.',micDeny:'Mic tidak dibenarkan. Guna butang mic pada papan kekunci iPhone.',micNoSpeech:'Tiada suara dikesan. Cuba lagi.',micErr:'Mic gagal ({n}). Guna mic pada papan kekunci.',micListen:'Sedang mendengar… cakap sekarang, tekan Berhenti bila siap.',
+mic:'Cakap',micStop:'Berhenti',mark:'Conteng',mkTitle:'Conteng gambar',mkPen:'Pen',mkArrow:'Panah',mkBox:'Kotak',mkText:'Teks',mkTextPh:'Taip teks, kemudian tekan pada gambar',mkSize:'Saiz tulisan',szS:'Kecil',szM:'Sedang',szL:'Besar',mkUndo:'Undo',mkClear:'Padam semua',mkCancel:'Batal',mkSave:'Simpan',mkSaved:'Contengan disimpan.',mkHint:'Lukis terus atas gambar dengan jari. Alih: seret contengan ke tempat lain. Padam: sentuh atau sapu contengan untuk buang.',mkErase:'Padam',mkMove:'Alih',colRed:'Merah',colYel:'Kuning',colWhite:'Putih',colBlue:'Biru',colBlack:'Hitam',micNo:'Mic tidak disokong di sini. Tekan kotak dan guna butang mic pada papan kekunci iPhone.',micDeny:'Mic tidak dibenarkan. Guna butang mic pada papan kekunci iPhone.',micNoSpeech:'Tiada suara dikesan. Cuba lagi.',micErr:'Mic gagal ({n}). Guna mic pada papan kekunci.',micListen:'Sedang mendengar… cakap sekarang, tekan Berhenti bila siap.',
 copied:'Teks disalin.',selected:'Teks telah dipilih — tekan Copy.',cleared:' Borang telah dikosongkan. Kemas kini semula di tab Progress.',savedRec:'Disimpan dalam Progress.',newForm:'Borang baru.',
 pdfNoLib:'Modul PDF belum dimuat. Buka app sekali dengan internet.',pdfFail:'Gagal membuat PDF: ',pdfSent:'PDF dihantar dan disimpan.',pdfNotSent:'Tidak dihantar. Data masih dalam borang.',pdfDl:'PDF dimuat turun.',
 rTitle:'LAPORAN LAWATAN TAPAK',rClient:'Klien',rProj:'Projek',rLoc:'Lokasi',rDate:'Tarikh',rPurp:'Tujuan',rStatus:'Status',rDone:'% siap',byRoom:'Butiran ikut ruang',room:'Ruang',noDesc:'(tiada penerangan)',photosInPdf:'(Gambar ada dalam laporan PDF)',roomsList:'Ruang terlibat',detailsInPdf:'(Butiran dan gambar setiap ruang ada dalam laporan PDF)',vid:'Video & gambar',vidPdf:'Video & gambar (Google Drive)',link:'Link',openLink:'Buka link',cont:'(sambungan)',page:'Muka',file:'Laporan',
@@ -446,11 +448,14 @@ function hit(s,p,tol){
 function pick(p){const tol=lw()*2;for(let n=MK.shapes.length-1;n>=0;n--)if(hit(MK.shapes[n],p,tol))return n;return -1}
 function shiftShape(s,dx,dy){if(s.p)s.p=s.p.map(([a,b])=>[a+dx,b+dy]);if(s.a)s.a=[s.a[0]+dx,s.a[1]+dy];if(s.b)s.b=[s.b[0]+dx,s.b[1]+dy]}
 function eraseAt(p){const tol=lw()*2;for(let n=MK.shapes.length-1;n>=0;n--){if(hit(MK.shapes[n],p,tol)){MK.shapes.splice(n,1);mkDraw();return true}}return false}
+function mkFit(){if(!mkC.width||$('mk').hidden)return;const st=$('mkStage'),W=st.clientWidth-8,H=st.clientHeight-8;if(W<=0||H<=0)return;
+  const k=Math.min(W/mkC.width,H/mkC.height);mkC.style.width=Math.floor(mkC.width*k)+'px';mkC.style.height=Math.floor(mkC.height*k)+'px'}
+const mkRO=new ResizeObserver(mkFit);mkRO.observe($('mkStage'));
 function mkDraw(){if(!MK.img)return;mkX.drawImage(MK.img,0,0,mkC.width,mkC.height);MK.shapes.forEach(s=>drawShape(mkX,s));if(MK.cur)drawShape(mkX,MK.cur)}
 function mkTool(k){MK.tool=k;document.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===k));$('mkTxt').hidden=$('mkSz').hidden=k!=='text';if(k==='text')$('mkTxt').focus()}
 function mkOpen(i,j,k){const p=ph(i,j,isNaN(k)?undefined:k);if(!p)return;MK.i=i;MK.j=j;MK.k=isNaN(k)?undefined:k;MK.cur=null;MK.shapes=JSON.parse(JSON.stringify(p.marks||[]));
-  const im=new Image();im.onload=()=>{MK.img=im;mkC.width=im.naturalWidth;mkC.height=im.naturalHeight;mkDraw()};im.src=p.orig||p.img;
-  $('mk').hidden=false;document.body.style.overflow='hidden';mkTool('pen')}
+  const im=new Image();im.onload=()=>{MK.img=im;mkC.width=im.naturalWidth;mkC.height=im.naturalHeight;mkFit();mkDraw()};im.src=p.orig||p.img;
+  $('mk').hidden=false;document.body.style.overflow='hidden';mkTool('pen');mkFit()}
 function mkClose(){$('mk').hidden=true;document.body.style.overflow='';MK.img=null;MK.cur=null}
 const mkPt=e=>{const r=mkC.getBoundingClientRect();return[(e.clientX-r.left)*mkC.width/r.width,(e.clientY-r.top)*mkC.height/r.height]};
 mkC.addEventListener('pointerdown',e=>{e.preventDefault();if(!MK.img)return;const p=mkPt(e);
